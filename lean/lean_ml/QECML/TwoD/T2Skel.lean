@@ -117,7 +117,7 @@ theorem fchain_family {a0 a1 : ℕ} {E : G.Ed → ZMod 2} {e x : G.Block} (he : 
 /-- **The route along a cluster chain** with distinct clusters strictly between the strips and a level-1 first root:
 from the first root to the selected block covering the last exit, with a leaf after the root of every cluster whose
 route part is the root alone. -/
-theorem route_of_chain {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤ a0 + 1)
+theorem route_of_chain {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤ a0 + 1) (hKs : G.Kc ≤ hs a1)
     {E : G.Ed → ZMod 2} {e : G.Block} (he : e ∈ S.lev1 a0 E) {n : ℕ} {f : ℕ → G.Block × G.Block}
     (hP : ∀ i ≤ n, S.PairOK a0 E (f i)) (hL : ∀ i < n, S.LinkOK a0 a1 E (f i).2 (f (i + 1)).1)
     (h0 : (f 0).1 = e) (hdist : ∀ i j, i < j → j ≤ n → S.cluster E a0 (f i).1 ≠ S.cluster E a0 (f j).1)
@@ -393,7 +393,7 @@ theorem route_of_chain {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G
 
 /-- **The route of an intermediate family**: from the entry block `e` (a level-1 block) to
 the selected block covering the exit `x`, along a shortest cluster chain of the family. -/
-theorem fam_route {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤ a0 + 1)
+theorem fam_route {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤ a0 + 1) (hKs : G.Kc ≤ hs a1)
     {E : G.Ed → ZMod 2} {e x : G.Block} (he : e ∈ S.lev1 a0 E) (hx : x ∈ S.family a0 a1 E e)
     (hint : ∀ c ∈ S.family a0 a1 E e, hs a1 < c.2.val ∧ c.2.val + 1 + hs a1 < G.ny) :
     ∃ (n : ℕ) (f : ℕ → G.Block × G.Block) (Sel : ℕ → Finset G.Block) (rest : ℕ → List G.Block)
@@ -416,7 +416,7 @@ theorem fam_route {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D �
   obtain ⟨n, f, hfch, hdist⟩ := S.exists_min_fchain (S.exists_fchain hebad hx)
   have hfam := S.fchain_family hebad hfch
   obtain ⟨hP, hL, h0, hn⟩ := hfch
-  obtain ⟨Sel, rest, sEnd, ms, hdat, hrest⟩ := S.route_of_chain ha0 hD1 hDa he hP hL h0 hdist
+  obtain ⟨Sel, rest, sEnd, ms, hdat, hrest⟩ := S.route_of_chain ha0 hD1 hDa hKs he hP hL h0 hdist
     (fun i hi c hc => hint c (hfam i hi c hc))
   exact ⟨n, f, Sel, rest, sEnd, ms, ⟨hP, hL, h0, hn⟩, hdist, hdat, hrest⟩
 
@@ -431,7 +431,8 @@ theorem lev1comp_eq_of_close {a0 a1 : ℕ} {E : G.Ed → ZMod 2} {b b' : G.Block
 entry lies in an odd level-1 component, either some route cluster has a selected block at distance at least
 `a1 + 2 - D` from its root, or (W1) gives a flagged level-1 block `c''` of a cluster off the route, more than `a1`
 from the entry's level-1 component `K`, which then contains all route roots and exits (case β). -/
-theorem fam_witness {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (Z : Solver G) {E : G.Ed → ZMod 2}
+theorem fam_witness {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hKs : G.Kc ≤ hs a1) (Z : Solver G)
+    {E : G.Ed → ZMod 2}
     {e x : G.Block} (he : e ∈ S.lev1 a0 E)
     (hodd : ¬ G.resolved (S.resid E) ((a1 + 1) / 2) (S.lev1comp a0 a1 E e))
     (hx1 : x ∈ S.lev1 a0 E)
@@ -738,7 +739,7 @@ theorem branch_split {α : Type*} (p q : List α) {r : α} (hr : r ∈ p) (hq : 
 
 /-- **The excursion route** (case β): the route of the off-route part of the excursion chain, its last exit replaced
 by W1's block `c''`; its last route part spans at least `a1 + 2 - D` from its root. -/
-theorem exc_route {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤ a0 + 1) {E : G.Ed → ZMod 2}
+theorem exc_route {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤ a0 + 1) (hKs : G.Kc ≤ hs a1) {E : G.Ed → ZMod 2}
     {e x : G.Block} (he : e ∈ S.lev1 a0 E)
     (hint : ∀ c ∈ S.family a0 a1 E e, hs a1 < c.2.val ∧ c.2.val + 1 + hs a1 < G.ny)
     {n : ℕ} {f : ℕ → G.Block × G.Block} (hfch : S.FChain a0 a1 E e x n f)
@@ -800,7 +801,7 @@ theorem exc_route {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D �
     rw [hg1st i hi] at hc
     exact hint c (S.lev1comp_cluster_family he (hhK (i + 1) (by omega)).1 c hc)
   obtain ⟨Sel, rest, sEnd, ms, hdat, hfrag, hm0, hne, hhead, hlast, hblk, hend⟩ :=
-    S.route_of_chain ha0 hD1 hDa hh1lev hgP hgL hg0 hgd hgrow
+    S.route_of_chain ha0 hD1 hDa hKs hh1lev hgP hgL hg0 hgd hgrow
   refine ⟨jx, p, h, Sel, rest, sEnd, ms, hjx, hp1, ⟨hhP, hhL, hh0, hhn⟩, hjxc, hhK, hhoff, hhd, ?_, hfrag, hm0,
     hne, hhead, hlast, hblk, hend, ?_⟩
   · intro i hi
@@ -844,7 +845,7 @@ span at least `a1 + 2 - D`, in one of three forms: (A) a block of a route part f
 branching from a route part, avoiding it, ending far from the root of its cluster; (B) an excursion: a selected walk
 branching from a route part of a route cluster, a link to an off-route cluster, and the route of the off-route chain,
 whose last route part spans at least `a1 + 2 - D` from its root. -/
-theorem fam_skeleton {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤ a0 + 1) (Z : Solver G)
+theorem fam_skeleton {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤ a0 + 1) (hKs : G.Kc ≤ hs a1) (Z : Solver G)
     {E : G.Ed → ZMod 2} {e x : G.Block} (he : e ∈ S.lev1 a0 E)
     (hodd : ¬ G.resolved (S.resid E) ((a1 + 1) / 2) (S.lev1comp a0 a1 E e))
     (hx : x ∈ S.family a0 a1 E e) (hx1 : x ∈ S.lev1 a0 E)
@@ -886,7 +887,7 @@ theorem fam_skeleton {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D
             S3Geom.endBlock (h 1).1 ems = sEnd' (p - 1) ∧
             a1 + 2 - G.D ≤ G.blockDist (h p).1 (sEnd' (p - 1)))) := by
   obtain ⟨n, f, Sel, rest, sEnd, ms, hfch, hdist, hdat, hfrag, hm0, hne, hhead, hlast, hblk, hend⟩ :=
-    S.fam_route ha0 hD1 hDa he hx hint
+    S.fam_route ha0 hD1 hDa hKs he hx hint
   have hdat' : ∀ i ≤ n, (∀ b ∈ Sel i, b ∈ S.cluster E a0 (f i).1) ∧
       (∀ b ∈ Sel i, ∀ b' ∈ Sel i, b ≠ b' → G.D ≤ G.blockDist b b') ∧
       ((f i).1 :: rest i).Nodup ∧ (∀ b ∈ (f i).1 :: rest i, b ∈ Sel i) ∧
@@ -900,7 +901,7 @@ theorem fam_skeleton {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D
     fun j hj => (hdat j hj).2.2.2.1
   have hsEnd : ∀ j ≤ n, sEnd j ∈ Sel j ∧ G.blockDist (f j).2 (sEnd j) ≤ G.D - 1 := fun j hj =>
     ⟨(hdat j hj).2.2.2.2.2.1 _ (List.mem_of_getLast? (hdat j hj).2.2.2.2.2.2.2.1), (hdat j hj).2.2.2.2.2.2.2.2⟩
-  rcases S.fam_witness ha0 hD1 Z he hodd hx1 hint hfch hcov hsEnd with ⟨j, hj, b', hb', hfar⟩ |
+  rcases S.fam_witness ha0 hD1 hKs Z he hodd hx1 hint hfch hcov hsEnd with ⟨j, hj, b', hb', hfar⟩ |
     ⟨hmemK, c'', hc''1, hoff, ⟨k, hk, hc''k⟩, hfarK⟩
   · -- (A) or (A'): split the selected path from the root to `b'` at its last common node with the route part
     obtain ⟨-, hsep, hconn, -, -, hmem, -, -, -⟩ := hdat j hj
@@ -918,7 +919,7 @@ theorem fam_skeleton {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D
     right; right
     obtain ⟨jx, p, h, Sel', rest', sEnd', ems, hjx, hp1, ⟨hhP, hhL, _, _⟩, hjxc, hhK, hhoff, hhd, hdat'',
       hfrag', hm0', -, -, -, hblk', hend', hspan⟩ :=
-      S.exc_route ha0 hD1 hDa he hint hfch hc''1 hoff hk hc''k hfarK
+      S.exc_route ha0 hD1 hDa hKs he hint hfch hc''1 hoff hk hc''k hfarK
     obtain ⟨hSK, hsep, hconn, hcovx, -, hmem, -, -, -⟩ := hdat jx hjx
     -- the exit of the excursion's first pair lies in the route cluster `C_x`; its cover
     have hh0x : (h 0).2 ∈ S.cluster E a0 (f jx).1 := by
@@ -943,12 +944,13 @@ theorem fam_skeleton {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D
 
 /-! ### The ends: routes in the end families -/
 
-/-- Level-1 blocks lie in the sampled rows `2 … n_y - 3` (their level-0 component is unresolved, so its region misses
-the rough rows). -/
-theorem lev1_rows {a0 : ℕ} (ha0 : 1 ≤ a0) {E : G.Ed → ZMod 2} {c : G.Block} (hc : c ∈ S.lev1 a0 E) :
-    2 ≤ c.2.val ∧ c.2.val + 3 ≤ G.ny := by
+/-- Level-1 blocks lie in the sampled rows `K + 1 … n_y - K - 2` (their level-0 component is unresolved, so its region
+misses the rough rows; `2K + 2 ≤ D ≤ a0 + 1` gives `K ≤ ⌈a0/2⌉`). -/
+theorem lev1_rows {a0 : ℕ} (hDa : G.D ≤ a0 + 1) {E : G.Ed → ZMod 2} {c : G.Block} (hc : c ∈ S.lev1 a0 E) :
+    G.Kc + 1 ≤ c.2.val ∧ c.2.val + G.Kc + 2 ≤ G.ny := by
   obtain ⟨hfl, hunres⟩ := hc
-  have hr : 1 ≤ (a0 + 1) / 2 := by omega
+  have hKD := G.two_Kc_add_two_le_D
+  have hr : G.Kc ≤ (a0 + 1) / 2 := by omega
   have hcK : c ∈ G.comp (S3Geom.flaggedSet (S3Geom.residD S (psyn G.w G.h E))) a0 c := S3Geom.mem_comp_self hfl
   have hL := G.hL
   have hcol : c.1.val * G.L < G.w + 1 := by

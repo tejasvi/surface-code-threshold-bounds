@@ -25,8 +25,9 @@ namespace S3Geom
 
 variable (G : S3Geom)
 
-/-- Rows `0, 1, n_y - 2, n_y - 1` of blocks, declared bad by convention (i). -/
-def declared (c : G.Block) : Prop := c.2.val < 2 ∨ G.ny ≤ c.2.val + 2
+/-- The `K + 1` block rows at each rough side, declared bad by the convention (rows `0, 1, n_y - 2, n_y - 1` for
+`K = 1`, rows `0, 1, 2, n_y - 3, n_y - 2, n_y - 1` for `K = 2`). -/
+def declared (c : G.Block) : Prop := c.2.val < G.Kc + 1 ∨ G.ny ≤ c.2.val + G.Kc + 1
 
 variable {G}
 

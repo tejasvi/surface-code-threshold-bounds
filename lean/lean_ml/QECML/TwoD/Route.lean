@@ -157,7 +157,7 @@ namespace Stage1
 variable {G : S3Geom} (S : Stage1 G)
 
 /-- On one code: routes and Hypothesis (H) bound `P(T1)` by the route count. -/
-theorem prob_T1_le_routeCount (a0 a1 : ℕ) {q ε : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
+theorem prob_T1_le_routeCount (a0 a1 : ℕ) {q ε : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (hKs : G.Kc ≤ hs a1)
     (hex : S.T1RouteExistsOn a0 a1) (hH : S.HypH q ε) :
     prob (bernProd q) (fun E => S.T1 a0 a1 E) ≤ G.routeCount a0 a1 ε := by
   have hP := bernProd_nonneg (ι := G.Ed) hq0 hq1
@@ -194,6 +194,22 @@ namespace S3Fam
 
 variable (fam : S3Fam)
 
+/-- For `R < L`, `K = 1 ≤ h_s`. -/
+theorem kc_le_hs_of_R_lt (hRL : fam.R < fam.L) (a1 : ℕ) : fam.R / fam.L + 1 ≤ Stage1.hs a1 := by
+  rw [Nat.div_eq_of_lt hRL]
+  simp [Stage1.hs]
+
+/-- From `D ≤ a0 + 1` and `a0 ≤ a1`: `K ≤ h_s`. -/
+theorem kc_le_hs_of_D {a0 a1 : ℕ} (hD : 4 + 2 * fam.R / fam.L ≤ a0 + 1) (ha01 : a0 ≤ a1) :
+    fam.R / fam.L + 1 ≤ Stage1.hs a1 := by
+  have hL := fam.hL
+  have h1 : 2 * (fam.R / fam.L) ≤ 2 * fam.R / fam.L :=
+    (Nat.le_div_iff_mul_le (by omega)).2 (by rw [mul_assoc]; exact Nat.mul_le_mul_left 2 (Nat.div_mul_le_self _ _))
+  simp only [Stage1.hs]
+  generalize fam.R / fam.L = a at h1 ⊢
+  generalize 2 * fam.R / fam.L = b at h1 hD
+  omega
+
 /-- **H2D_T1count** (the T1 counting bound; named hypothesis on block geometry only): on every code with
 `n_x ≥ 5`, `n_y ≥ nyMin`, the `ε`-weighted number of counted-block sets of valid routes is at most
 `C1 n_x e^{-s1 (n_y - H0)}`. -/
@@ -209,14 +225,15 @@ def T1RouteExists (a0 a1 : ℕ) (K : BoundConsts) : Prop :=
 
 /-- **The T1 term from routes**: `T1RouteExists ∧ H2D_T1count ⟹ H2D_T1`. -/
 theorem h2dT1_of_routes (a0 a1 : ℕ) (K : BoundConsts) {q ε : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
+    (hKs : fam.R / fam.L + 1 ≤ Stage1.hs a1)
     (hex : fam.T1RouteExists a0 a1 K) (hcount : fam.H2D_T1count a0 a1 K ε) : fam.H2D_T1 a0 a1 K q ε :=
   fun nx ny hnx hny hny1 hH =>
-    ((fam.stage1 nx ny (by omega) hny1).prob_T1_le_routeCount a0 a1 hq0 hq1 (hex nx ny hnx hny hny1) hH).trans
-      (hcount nx ny hnx hny hny1)
+    ((fam.stage1 nx ny (by omega) hny1).prob_T1_le_routeCount a0 a1 hq0 hq1 hKs (hex nx ny hnx hny hny1)
+      hH).trans (hcount nx ny hnx hny hny1)
 
 /-- **Theorem B (a1 = 12 constants) with the T1 term from routes**: the T1 term is replaced by the deterministic
 `T1RouteExists` and the counting bound `H2D_T1count`. -/
-theorem theoremB_a12_routes (sp : S3Prog) (hV6 : sp.V6)
+theorem theoremB_a12_routes (sp : S3Prog) (hV6 : sp.V6) (hRL : sp.R < sp.L)
     (Z : ∀ (nx ny : ℕ) (hnx : 1 ≤ nx) (hny : 1 ≤ ny), Solver ((sp.toFam hV6).geom nx ny hnx hny))
     (hex : (sp.toFam hV6).T1RouteExists 4 12 constsA12)
     (hcount : (sp.toFam hV6).H2D_T1count 4 12 constsA12 5e-4)
@@ -227,7 +244,8 @@ theorem theoremB_a12_routes (sp : S3Prog) (hV6 : sp.V6)
       4.22e2 * (nxOf sp.L W : ℝ) * Real.exp (-0.2155 * ((nyOf sp.L H : ℝ) - 31)) +
         9.61e4 * (nxOf sp.L W : ℝ) * Real.exp (-0.0351 * ((nyOf sp.L H : ℝ) - 31)) :=
   theoremB_a12_split sp hV6 Z
-    ((sp.toFam hV6).h2dT1_of_routes 4 12 constsA12 (by norm_num) (by norm_num) hex hcount) hT2 htype hstat hq hW hH
+    ((sp.toFam hV6).h2dT1_of_routes 4 12 constsA12 (by norm_num) (by norm_num)
+      ((sp.toFam hV6).kc_le_hs_of_R_lt hRL 12) hex hcount) hT2 htype hstat hq hW hH
 
 end S3Fam
 

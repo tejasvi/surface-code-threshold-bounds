@@ -87,8 +87,13 @@ def inWin (c : G.Block) (v : G.V) : Prop := G.distVB v c ≤ G.R
 def Nbhd (c : G.Block) (e : G.Ed) : Prop :=
   ∃ v ∈ e.ends, ∃ c' : G.Block, G.blockDist c' c ≤ 1 ∧ G.distVB v c' ≤ G.R
 
-/-- Block rows `2, …, n_y - 3` (the sampled rows; convention (i) declares rows `0, 1, n_y-2, n_y-1` bad). -/
-def sampledRow (c : G.Block) : Prop := 2 ≤ c.2.val ∧ c.2.val + 3 ≤ G.ny
+/-- `K = ⌈(R + 1)/L⌉ = ⌊R/L⌋ + 1`: the number of block columns on each side whose own window is clipped by the
+side (`K = 1` for `R < L`, `K = 2` for `L ≤ R < 2L`). -/
+def Kc : ℕ := G.R / G.L + 1
+
+/-- Block rows `K + 1, …, n_y - K - 2` (the sampled rows; the convention declares the `K + 1` block rows at each
+rough side bad, i.e. rows `0, 1, n_y-2, n_y-1` for `K = 1`). -/
+def sampledRow (c : G.Block) : Prop := G.Kc + 1 ≤ c.2.val ∧ c.2.val + G.Kc + 2 ≤ G.ny
 
 /-- The independence distance `D = 4 + ⌊2R/L⌋`. -/
 def D : ℕ := 4 + 2 * G.R / G.L
@@ -170,6 +175,34 @@ theorem four_le_D : 4 ≤ G.D := by
   simp only [D]
   generalize 2 * G.R / G.L = t
   omega
+
+theorem one_le_Kc : 1 ≤ G.Kc := Nat.le_add_left 1 _
+
+/-- The windows reach at most `K` block columns: `R < K L`. -/
+theorem R_lt_Kc_mul : G.R < G.Kc * G.L := by
+  have hL := G.hL
+  have h1 := Nat.lt_div_mul_add (a := G.R) (b := G.L) (by omega)
+  simp only [Kc, add_mul, one_mul]
+  exact h1
+
+/-- `2K + 2 ≤ D`. -/
+theorem two_Kc_add_two_le_D : 2 * G.Kc + 2 ≤ G.D := by
+  have hL := G.hL
+  have h1 : 2 * (G.R / G.L) ≤ 2 * G.R / G.L :=
+    (Nat.le_div_iff_mul_le (by omega)).2 (by rw [mul_assoc]; exact Nat.mul_le_mul_left 2 (Nat.div_mul_le_self _ _))
+  simp only [Kc, D]
+  generalize G.R / G.L = a at h1 ⊢
+  generalize 2 * G.R / G.L = b at h1 ⊢
+  omega
+
+/-- `K = 1` when `R < L`. -/
+theorem Kc_eq_one (hR : G.R < G.L) : G.Kc = 1 := by
+  simp only [Kc, Nat.div_eq_of_lt hR]
+
+/-- `K = 2` when `L ≤ R < 2L`. -/
+theorem Kc_eq_two (h1 : G.L ≤ G.R) (h2 : G.R < 2 * G.L) : G.Kc = 2 := by
+  have : G.R / G.L = 1 := Nat.div_eq_of_lt_le (by omega) (by omega)
+  simp only [Kc, this]
 
 theorem sep_aux {L R K a a' x x' : ℕ} (hL : 1 ≤ L) (hK : 2 * R < K) (hA : a * L + K + L ≤ a' * L)
     (hx : dist1 x (a * L) (a * L + L - 1) ≤ R) (hx' : dist1 x' (a' * L) (a' * L + L - 1) ≤ R)

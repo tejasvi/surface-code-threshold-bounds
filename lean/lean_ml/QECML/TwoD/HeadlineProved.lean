@@ -64,6 +64,7 @@ theorem theoremB_a12_proved (sp : S3Prog) (hV6 : sp.V6) (hR : sp.R = sp.L - 1) (
     (q := 0.100) (by norm_num) (by norm_num) hcount
   have hT2 := (sp.toFam hV6).h2dT2_of_T2ev (by norm_num) Z constsP (by norm_num) (by norm_num) hT2ev
   have hT1 := (sp.toFam hV6).h2dT1_of_routes 4 12 constsP (q := 0.100) (by norm_num) (by norm_num)
+    ((sp.toFam hV6).kc_le_hs_of_D (a0 := 4) hD.le (by norm_num))
     ((sp.toFam hV6).t1RouteExists constsP (by norm_num) hD.le (by norm_num)) ((sp.toFam hV6).h2dT1count_P hD)
   have h2d := (sp.toFam hV6).h2d_of_split 4 12 Z constsP (by norm_num) (by norm_num) hT1 hT2
   have htype := (sp.toFam hV6).htype_of_hcov (show sp.R < sp.L by omega) hcov 0.100
@@ -94,6 +95,7 @@ theorem threshold_a12_proved (sp : S3Prog) (hV6 : sp.V6) (hR : sp.R = sp.L - 1) 
     (q := 0.100) (by norm_num) (by norm_num) hcount
   have hT2 := (sp.toFam hV6).h2dT2_of_T2ev (by norm_num) Z constsP (by norm_num) (by norm_num) hT2ev
   have hT1 := (sp.toFam hV6).h2dT1_of_routes 4 12 constsP (q := 0.100) (by norm_num) (by norm_num)
+    ((sp.toFam hV6).kc_le_hs_of_D (a0 := 4) hD.le (by norm_num))
     ((sp.toFam hV6).t1RouteExists constsP (by norm_num) hD.le (by norm_num)) ((sp.toFam hV6).h2dT1count_P hD)
   have h2d := (sp.toFam hV6).h2d_of_split 4 12 Z constsP (by norm_num) (by norm_num) hT1 hT2
   have htype := (sp.toFam hV6).htype_of_hcov (show sp.R < sp.L by omega) hcov 0.100

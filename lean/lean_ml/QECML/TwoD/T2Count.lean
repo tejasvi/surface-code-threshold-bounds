@@ -163,7 +163,7 @@ def OK (D A0 A1 hs Sw : ℕ) (κ cH : ℝ) (sk : G.T2Sk) : Prop :=
       2 * D * κ * sk.fams.length + κ * (((endBlock sk.b0 sk.ms0).2.val : ℝ) + D) +
       κ * ((G.ny : ℝ) - sk.et.2.val) + cH ∧
   -- the counted blocks: in the sampled rows, pairwise at least `D` apart
-  (∀ b ∈ sk.counted, 2 ≤ b.2.val ∧ b.2.val + 3 ≤ G.ny) ∧
+  (∀ b ∈ sk.counted, G.Kc + 1 ≤ b.2.val ∧ b.2.val + G.Kc + 2 ≤ G.ny) ∧
   sk.counted.Pairwise (fun b b' => D ≤ G.blockDist b b')
 
 end T2Sk
@@ -425,7 +425,7 @@ theorem sep_of_cluster_ne {a0 : ℕ} (hDa : G.D ≤ a0 + 1) {E : G.Ed → ZMod 2
 /-- **The skeleton unit of an intermediate family**: a valid cluster route from the entry `e`
 to a selected block within `D - 1` of the exit `x`, with a valid witness; all its blocks lie in the family and are
 pairwise at least `D` apart. -/
-theorem fam_unit {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤ a0 + 1) (Z : Solver G)
+theorem fam_unit {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤ a0 + 1) (hKs : G.Kc ≤ hs a1) (Z : Solver G)
     {E : G.Ed → ZMod 2} {e x : G.Block} (he : e ∈ S.lev1 a0 E)
     (hodd : ¬ G.resolved (S.resid E) ((a1 + 1) / 2) (S.lev1comp a0 a1 E e))
     (hx : x ∈ S.family a0 a1 E e) (hx1 : x ∈ S.lev1 a0 E)
@@ -435,7 +435,7 @@ theorem fam_unit {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤
       G.blockDist x cr.last ≤ G.D - 1 ∧ (∀ b ∈ cr.blocks ++ wt.blocks, b ∈ S.family a0 a1 E e) ∧
       (cr.blocks ++ wt.blocks).Pairwise (fun b b' => G.D ≤ G.blockDist b b') := by
   have hebad : S.badD E e := S.badD_of_lev1 he
-  obtain ⟨n, f, Sel, rest, sEnd, -, hfch, hdist, hdat, -⟩ := S.fam_route ha0 hD1 hDa he hx hint
+  obtain ⟨n, f, Sel, rest, sEnd, -, hfch, hdist, hdat, -⟩ := S.fam_route ha0 hD1 hDa hKs he hx hint
   have hfam := S.fchain_family hebad hfch
   obtain ⟨hP, hL, h0, hn⟩ := hfch
   have hdat7 : ∀ i ≤ n, (∀ b ∈ Sel i, b ∈ S.cluster E a0 (f i).1) ∧
@@ -569,7 +569,7 @@ theorem fam_unit {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤
         exact hxb
       · simp only [hrj, ↓reduceIte, Option.toList_none, List.append_nil] at hbin
         exact (hw b hb).2 hbin
-  rcases S.fam_witness ha0 hD1 Z he hodd hx1 hint hfch hcov hsEnd with ⟨j, hj, b', hb', hfar⟩ |
+  rcases S.fam_witness ha0 hD1 hKs Z he hodd hx1 hint hfch hcov hsEnd with ⟨j, hj, b', hb', hfar⟩ |
     ⟨hmemK, c'', hc''1, hoff, ⟨k, hk, hc''k⟩, hfarK⟩
   · -- an on-route witness (cases α, α'): the walk from the last common node with the route part
     obtain ⟨-, hsep, hconn, -, -, hmem, -, -, -⟩ := hdat j hj
@@ -670,7 +670,7 @@ theorem fam_unit {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤
       exact S.lev1comp_cluster_family he (hhK (i + 1) (by omega)).1 c hc
     have hgrow : ∀ i ≤ p - 1, ∀ c ∈ S.cluster E a0 (g i).1, hs a1 < c.2.val ∧ c.2.val + 1 + hs a1 < G.ny :=
       fun i hi c hc => hint c (hgfam i hi c hc)
-    obtain ⟨Sel', rest', sEnd', -, hdat', -⟩ := S.route_of_chain ha0 hD1 hDa hh1lev hgP hgL hg0 hgd hgrow
+    obtain ⟨Sel', rest', sEnd', -, hdat', -⟩ := S.route_of_chain ha0 hD1 hDa hKs hh1lev hgP hgL hg0 hgd hgrow
     have hdat7' : ∀ i ≤ p - 1, (∀ b ∈ Sel' i, b ∈ S.cluster E a0 (g i).1) ∧
         (∀ b ∈ Sel' i, ∀ b' ∈ Sel' i, b ≠ b' → G.D ≤ G.blockDist b b') ∧
         ((g i).1 :: rest' i).Nodup ∧ (∀ b ∈ (g i).1 :: rest' i, b ∈ Sel' i) ∧
@@ -1047,8 +1047,8 @@ def famOf : G.GNode → Set G.Block
   | _ => ∅
 
 /-- A bad block (convention (i)) in the sampled rows is bad. -/
-theorem bad_of_badD_sampled {E : G.Ed → ZMod 2} {c : G.Block} (hc : S.badD E c) (h1 : 2 ≤ c.2.val)
-    (h2 : c.2.val + 3 ≤ G.ny) : S.bad E c := by
+theorem bad_of_badD_sampled {E : G.Ed → ZMod 2} {c : G.Block} (hc : S.badD E c) (h1 : G.Kc + 1 ≤ c.2.val)
+    (h2 : c.2.val + G.Kc + 2 ≤ G.ny) : S.bad E c := by
   rcases hc with hdecl | hbad
   · exfalso
     rcases hdecl with h | h <;> omega
@@ -1137,6 +1137,7 @@ theorem t2SkelExistsOn {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G
   have hmet := S.metric_stations_block Z hwt0 hmin0.le hmax0 hwh0 hmin hmax hbot htop hhd hlst hnd hch hx hy hbd
     m p u v hp hp0 hpl hpfam hnofam hu hv
   have hhs1 : 1 ≤ hs a1 := by simp [hs]
+  have hKs : G.Kc ≤ hs a1 := kc_le_hs hDa ha01
   have hx0 : nd l 0 = x := nd_of_getElem? (by rw [← List.head?_eq_getElem?]; exact hhd)
   have hyl : nd l (l.length - 1) = y := nd_of_getElem? (by rw [← List.getLast?_eq_getElem?]; exact hlst)
   have hpmono : ∀ i j, i ≤ j → j ≤ m + 1 → p i ≤ p j := by
@@ -1213,7 +1214,7 @@ theorem t2SkelExistsOn {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G
     · obtain ⟨hFm, hbu, hou, hbv, hov, hmid⟩ := hst i h.1 h.2
       have hfe : S.family a0 a1 E (G.blockOf (u i)) = F i := S.family_eq_of_mem_families hFm hbu
       obtain ⟨he1, hodd⟩ := S.om_lev1 hou
-      obtain ⟨cr, wt, h1, h2, h3, h4, h5, h6⟩ := S.fam_unit ha0 hD1 hDa Z he1 hodd (by rw [hfe]; exact hbv)
+      obtain ⟨cr, wt, h1, h2, h3, h4, h5, h6⟩ := S.fam_unit ha0 hD1 hDa hKs Z he1 hodd (by rw [hfe]; exact hbv)
         (S.om_lev1 hov).1 (by rw [hfe]; exact hmid)
       exact ⟨cr, wt, fun _ _ => ⟨h1, h2, h3, h4, by rw [← hfe]; exact h5, h6⟩⟩
     · exact ⟨⟨0, fun _ => G.blockOf (u i), fun _ => [], fun _ => none⟩, .on 0 (G.blockOf (u i)) [],
@@ -1256,7 +1257,7 @@ theorem t2SkelExistsOn {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G
       obtain ⟨hF0, c1, hc1, hr1⟩ := hxF
       obtain ⟨-, hbv, -⟩ := S.gadj_fam_check hv0
       have hfe : S.family a0 a1 E c1 = F0 := S.family_eq_of_mem_families hF0 hc1
-      obtain ⟨b, σ, ms, h1, -, h3, h4, h5, h6, h7, -, h9⟩ := S.bot_route ha0 hD1 hDa hT1
+      obtain ⟨b, σ, ms, h1, -, h3, h4, h5, h6, h7, -, h9⟩ := S.bot_route ha0 hD1 hDa hKs hT1
         (S.badD_of_mem_family (show c1 ∈ S.family a0 a1 E c1 by rw [hfe]; exact hc1)) hr1
         (show G.blockOf (v 0) ∈ S.family a0 a1 E c1 by rw [hfe]; exact hbv)
       refine ⟨b, ms, true, h1, h3, h4, h5, fun h => absurd h (by simp), by rw [h7]; exact h9,
@@ -1527,7 +1528,7 @@ theorem t2SkelExistsOn {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G
         exact (hFT htfv).2.2.1
       · obtain ⟨mv, hmv, rfl⟩ := List.mem_map.1 hb
         exact hownT mv hmv
-  have hcnt : ∀ b ∈ sk.counted, S.badD E b ∧ 2 ≤ b.2.val ∧ b.2.val + 3 ≤ G.ny := by
+  have hcnt : ∀ b ∈ sk.counted, S.badD E b ∧ G.Kc + 1 ≤ b.2.val ∧ b.2.val + G.Kc + 2 ≤ G.ny := by
     intro b hb
     have hb' : b ∈ ms0.map S3Geom.Move.blk ++ (fams.flatMap (fun f => f.1.blocks ++ f.2.blocks) ++
         ((if tf then [G.blockOf (u (m + 1))] else []) ++ mst.map S3Geom.Move.blk)) := hb
@@ -1548,7 +1549,7 @@ theorem t2SkelExistsOn {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G
       simp only [↓reduceIte, List.mem_singleton] at hb
       subst hb
       obtain ⟨-, -, -, hlev⟩ := hFT htfv
-      obtain ⟨h1, h2⟩ := S.lev1_rows (by omega) hlev
+      obtain ⟨h1, h2⟩ := S.lev1_rows hDa hlev
       exact ⟨S.badD_of_lev1 hlev, h1, h2⟩
     · obtain ⟨mv, hmv, rfl⟩ := List.mem_map.1 hb
       obtain ⟨h1, h2, h3⟩ := hfragT.2.2.1 mv hmv

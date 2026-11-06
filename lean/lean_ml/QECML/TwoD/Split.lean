@@ -41,6 +41,12 @@ def family (a0 a1 : ℕ) (E : G.Ed → ZMod 2) (c : G.Block) : Set G.Block :=
 /-- The strip height `h_s = a1/2 + 1`. -/
 def hs (a1 : ℕ) : ℕ := a1 / 2 + 1
 
+/-- From `D ≤ a0 + 1` and `a0 ≤ a1`: `K ≤ h_s` (since `2K + 2 ≤ D`). -/
+theorem kc_le_hs {a0 a1 : ℕ} (hDa : G.D ≤ a0 + 1) (ha01 : a0 ≤ a1) : G.Kc ≤ hs a1 := by
+  have := G.two_Kc_add_two_le_D
+  simp only [hs]
+  omega
+
 /-- **T1**: some family has a block in rows `≤ h_s` and a block in rows `≥ n_y - 1 - h_s`. -/
 def T1 (a0 a1 : ℕ) (E : G.Ed → ZMod 2) : Prop :=
   ∃ c, S.badD E c ∧ (∃ c1 ∈ S.family a0 a1 E c, c1.2.val ≤ hs a1) ∧

@@ -22,7 +22,7 @@ variable (fam : S3Fam)
 `P(T1) ≤ 4.22e2 n_x e^{-0.2155 (n_y - 31)}`. -/
 theorem h2dT1_a12 (hD : 4 + 2 * fam.R / fam.L = 5) {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
     fam.H2D_T1 4 12 constsA12 q 5e-4 :=
-  fam.h2dT1_of_routes 4 12 constsA12 hq0 hq1
+  fam.h2dT1_of_routes 4 12 constsA12 hq0 hq1 (fam.kc_le_hs_of_D (a0 := 4) (by omega) (by norm_num))
     (fam.t1RouteExists constsA12 (by norm_num) (by omega) (by norm_num)) (fam.h2dT1count_a12 hD)
 
 /-- **The 2D lemma at a1 = 12 from its T2 term alone** (for `D = 5`). -/

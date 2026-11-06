@@ -52,3 +52,40 @@ Run from the project root after `lake build`: `lake env lean scripts/Axioms.lean
 #print axioms QECML.threshold_a12_general_familywise
 #print axioms QECML.subExp_of_le_poly
 #print axioms QECML.subExp_of_log
+
+-- the second certificate (p = 0.102, seven block types): the 2D lemma at its parameters, the block types, Theorem Q102,
+-- the threshold along subexponential widths, and the confidence statements
+#print axioms QECML.S3Fam.h2d_K2
+#print axioms QECML.S3Fam.htype_of_hcovK
+#print axioms QECML.theoremB_q102_main
+#print axioms QECML.threshold_q102_main
+#print axioms QECML.pMLPlanar_tendsto_zero_subexp_q102
+#print axioms QECML.pMLPlanar_exp_decay_subexp_q102
+#print axioms QECML.pMLPlanar_tendsto_zero_poly_q102
+#print axioms QECML.pMLPlanar_tendsto_zero_of_conclQ102
+#print axioms QECML.pMLPlanar_exp_decay_of_conclQ102
+#print axioms QECML.theoremB_certified_q102
+#print axioms QECML.threshold_certified_q102
+#print axioms QECML.threshold_q102_general_certified
+#print axioms QECML.theoremB_certified_q102_familywise
+#print axioms QECML.threshold_q102_general_familywise
+#print axioms QECML.cp_accept_q102
+#print axioms QECML.cp_reject_q102
+#print axioms QECML.cert_confidence_q102
+
+-- the accepted counts of the second certificate and the quoted Clopper–Pearson upper bounds
+#print axioms QECML.obs_accept_q102
+#print axioms QECML.obsKQ102_le
+#print axioms QECML.obs_cp_q102
+#print axioms QECML.cp_upper_q102_k3
+#print axioms QECML.cp_upper_q102_k6
+#print axioms QECML.cp_upper_q102_k8
+#print axioms QECML.cp_upper_q102_k11
+#print axioms QECML.cp_upper_q102_k12
+#print axioms QECML.cp_upper_q102_k13
+#print axioms QECML.cp_tight_q102_k3
+#print axioms QECML.cp_tight_q102_k6
+#print axioms QECML.cp_tight_q102_k8
+#print axioms QECML.cp_tight_q102_k11
+#print axioms QECML.cp_tight_q102_k12
+#print axioms QECML.cp_tight_q102_k13

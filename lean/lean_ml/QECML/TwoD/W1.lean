@@ -28,15 +28,17 @@ variable {G : S3Geom} (S : Stage1 G)
 def ClusterUnion (E : G.Ed → ZMod 2) (a0 : ℕ) (U : Set G.Block) : Prop :=
   (∀ c ∈ U, S.badD E c ∧ S.cluster E a0 c ⊆ U) ∧ ∀ c ∈ U, ¬ G.declared c
 
-/-- Blocks of a union of interior clusters lie in rows `2 + a0, …, n_y - 3 - a0`. -/
+/-- Blocks of a union of interior clusters lie in rows `K + 1 + a0, …, n_y - K - 2 - a0` (`2 + a0, …, n_y - 3 - a0`
+for `K = 1`). -/
 theorem rows_of_clusterUnion {E : G.Ed → ZMod 2} {a0 : ℕ} {U : Set G.Block} (hU : S.ClusterUnion E a0 U)
-    {c : G.Block} (hc : c ∈ U) : 2 + a0 ≤ c.2.val ∧ c.2.val + 3 + a0 ≤ G.ny := by
+    {c : G.Block} (hc : c ∈ U) : G.Kc + 1 + a0 ≤ c.2.val ∧ c.2.val + G.Kc + 2 + a0 ≤ G.ny := by
   have hnd := hU.2 c hc
   simp only [S3Geom.declared, not_or, not_lt] at hnd
   obtain ⟨hbad, hcl⟩ := hU.1 c hc
+  have hrow := c.2.isLt
   constructor
   · by_contra hlt
-    let c' : G.Block := (c.1, ⟨1, by omega⟩)
+    let c' : G.Block := (c.1, ⟨G.Kc, by omega⟩)
     have hdecl : G.declared c' := Or.inl (by simp [c'])
     have hdist : G.blockDist c c' ≤ a0 := by
       simp only [S3Geom.blockDist, ndist, c']
@@ -44,7 +46,7 @@ theorem rows_of_clusterUnion {E : G.Ed → ZMod 2} {a0 : ℕ} {U : Set G.Block} 
     have hmem : c' ∈ S.cluster E a0 c := ⟨hbad, .single ⟨hbad, Or.inl hdecl, hdist⟩⟩
     exact hU.2 c' (hcl hmem) hdecl
   · by_contra hlt
-    let c' : G.Block := (c.1, ⟨G.ny - 2, by omega⟩)
+    let c' : G.Block := (c.1, ⟨G.ny - G.Kc - 1, by omega⟩)
     have hdecl : G.declared c' := Or.inr (by simp [c']; omega)
     have hdist : G.blockDist c c' ≤ a0 := by
       simp only [S3Geom.blockDist, ndist, c']

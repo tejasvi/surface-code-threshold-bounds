@@ -38,7 +38,7 @@ theorem family_above_bot {a0 a1 : ℕ} {E : G.Ed → ZMod 2} (hT1 : ¬ S.T1 a0 a
 
 /-- **The bottom end route** (F4): in a family with a block in the bottom strip, without T1, from the last
 bottom-strip block `b` of a route (not counted) to the selected block `σ` covering a given block `x0` of the family. -/
-theorem bot_route {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤ a0 + 1)
+theorem bot_route {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D ≤ a0 + 1) (hKs : G.Kc ≤ hs a1)
     {E : G.Ed → ZMod 2} (hT1 : ¬ S.T1 a0 a1 E) {c1 x0 : G.Block} (hc1 : S.badD E c1) (hrow1 : c1.2.val ≤ hs a1)
     (hx0 : x0 ∈ S.family a0 a1 E c1) :
     ∃ (b σ : G.Block) (ms : List G.Move), b.2.val ≤ hs a1 ∧ b ∈ S.family a0 a1 E c1 ∧
@@ -135,7 +135,7 @@ theorem bot_route {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D �
       exact h1 ⟨by omega, hcF⟩
     have he1 : (f 1).1 ∈ S.lev1 a0 E := (hL 0 hn0).2.1
     obtain ⟨Sel, rest, sEnd, ms, hdat, hfrag, hsepe, hne, hhead, hlast, hblk, hend⟩ :=
-      S.route_of_chain (a1 := a1) ha0 hD1 hDa he1 (n := n - 1) (f := fun i => f (i + 1))
+      S.route_of_chain (a1 := a1) ha0 hD1 hDa hKs he1 (n := n - 1) (f := fun i => f (i + 1))
         (fun i hi => hP (i + 1) (by omega)) (fun i hi => hL (i + 1) (by omega)) rfl
         (fun i j hij hj => hdist (i + 1) (j + 1) (by omega) (by omega)) hrowK
     have hdl := hdat (n - 1) le_rfl
@@ -240,6 +240,7 @@ theorem top_route {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : G.D �
       G.ny ≤ (S3Geom.endBlock e ms).2.val + 1 + hs a1 + (G.D - 1 + a1) := by
   have hebad : S.badD E e := S.badD_of_lev1 he
   have hhs1 : 1 ≤ hs a1 := by simp [hs]
+  have hKs : G.Kc ≤ hs a1 := kc_le_hs hDa ha01
   have hfrow : ∀ c ∈ S.family a0 a1 E e, hs a1 < c.2.val := fun c hc =>
     S.family_above_bot hT1 hebad hc2 hrow2 hc
   have he1 : hs a1 + 1 ≤ e.2.val := hfrow e (S.mem_family_self hebad)

@@ -108,6 +108,7 @@ theorem htype_of_hcov (hRL : fam.R < fam.L) (hcov : fam.Hcov) (q : ℝ) : fam.Ht
   have hcol : c.1.val < nx := c.1.isLt
   have hrow : c.2.val < ny := c.2.isLt
   obtain ⟨hrow2, hrow3⟩ := hc
+  rw [S3Geom.Kc_eq_one (fam.geom nx ny (by omega) (by omega)) hRL] at hrow2 hrow3
   change 2 ≤ c.2.val at hrow2
   change c.2.val + 3 ≤ ny at hrow3
   have hcases := refCol_cases hnx hcol

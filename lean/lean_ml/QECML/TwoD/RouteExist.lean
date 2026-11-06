@@ -309,7 +309,7 @@ theorem cluster_sep {E : G.Ed → ZMod 2} {a0 : ℕ} {c c' x y : G.Block} (hx : 
     _ = S.cluster E a0 c' := S3Geom.comp_eq_of_mem hy
 
 /-- A bad block (convention (i)) strictly between the strips is bad. -/
-theorem bad_of_badD_rows {E : G.Ed → ZMod 2} {hs : ℕ} (hhs : 1 ≤ hs) {c : G.Block} (hc : S.badD E c)
+theorem bad_of_badD_rows {E : G.Ed → ZMod 2} {hs : ℕ} (hhs : G.Kc ≤ hs) {c : G.Block} (hc : S.badD E c)
     (h1 : hs + 1 ≤ c.2.val) (h2 : c.2.val + 2 + hs ≤ G.ny) : S.bad E c := by
   rcases hc with hdecl | hbad
   · exfalso
@@ -323,6 +323,10 @@ theorem t1RouteExistsOn {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : 
   intro E hT1
   obtain ⟨n, f, ⟨hP, hL, h0, hn⟩, hdist, hbot, htop⟩ := S.exists_min_cchain (S.exists_cchain hT1)
   have hhs1 : 1 ≤ hs a1 := by simp [hs]
+  have hKs : G.Kc ≤ hs a1 := by
+    have := G.two_Kc_add_two_le_D
+    simp only [hs]
+    omega
   -- cluster facts
   have heK : ∀ i ≤ n, (f i).1 ∈ S.cluster E a0 (f i).1 := fun i hi => S.mem_cluster_self (hP i hi).1
   have hxK : ∀ i ≤ n, (f i).2 ∈ S.cluster E a0 (f i).1 := fun i hi => by
@@ -443,7 +447,7 @@ theorem t1RouteExistsOn {a0 a1 : ℕ} (ha0 : 2 ≤ a0) (hD1 : 1 ≤ G.D) (hDa : 
   -- every block of a route fragment built here is bad
   have hconv : ∀ {cur : G.Block} {ms : List G.Move},
       S3Geom.Frag G.D (G.D - 1 + a0) (G.D - 1 + a1) (hs a1) (S.badD E) cur ms → ∀ m ∈ ms, S.bad E m.blk :=
-    fun hf m hm => S.bad_of_badD_rows hhs1 (hf.2.2.1 m hm).2.2 (hf.2.2.1 m hm).1 (hf.2.2.1 m hm).2.1
+    fun hf m hm => S.bad_of_badD_rows hKs (hf.2.2.1 m hm).2.2 (hf.2.2.1 m hm).1 (hf.2.2.1 m hm).2.1
   -- the end of the last path is high enough
   have hendN : ∀ s', ((f n).1 :: rest n).getLast? = some s' →
       G.ny ≤ s'.2.val + 1 + hs a1 + (G.D - 1 + a1) := by
@@ -667,7 +671,7 @@ theorem theoremB_a12_count (sp : S3Prog) (hV6 : sp.V6) (hRL : sp.R < sp.L)
       4.22e2 * (nxOf sp.L W : ℝ) * Real.exp (-0.2155 * ((nyOf sp.L H : ℝ) - 31)) +
         9.61e4 * (nxOf sp.L W : ℝ) * Real.exp (-0.0351 * ((nyOf sp.L H : ℝ) - 31)) := by
   have hdiv : 2 * sp.R / sp.L < 2 := (Nat.div_lt_iff_lt_mul (by have := sp.hL; omega)).2 (by omega)
-  exact S3Fam.theoremB_a12_routes sp hV6 Z
+  exact S3Fam.theoremB_a12_routes sp hV6 hRL Z
     ((sp.toFam hV6).t1RouteExists constsA12 (by norm_num)
       (show 4 + 2 * sp.R / sp.L ≤ 4 + 1 from Nat.add_le_add_left (Nat.lt_succ_iff.mp hdiv) 4)
       (by norm_num)) hcount hT2 htype hstat hq hW hH
