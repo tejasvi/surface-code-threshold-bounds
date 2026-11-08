@@ -89,3 +89,51 @@ Run from the project root after `lake build`: `lake env lean scripts/Axioms.lean
 #print axioms QECML.cp_tight_q102_k11
 #print axioms QECML.cp_tight_q102_k12
 #print axioms QECML.cp_tight_q102_k13
+
+-- the q = 0.103 certificate (seven block types, eps* = 3.29e-4): the 2D lemma at its parameters, Theorem Q103, the
+-- threshold along subexponential widths, the confidence statements of the sequential design, the registered looks
+#print axioms QECML.S3Fam.h2d_E329
+#print axioms QECML.S3Fam.theoremB_E329
+#print axioms QECML.S3Fam.threshold_E329
+#print axioms QECML.theoremB_q103_main
+#print axioms QECML.threshold_q103_main
+#print axioms QECML.pMLPlanar_tendsto_zero_subexp_q103
+#print axioms QECML.pMLPlanar_exp_decay_subexp_q103
+#print axioms QECML.pMLPlanar_tendsto_zero_poly_q103
+#print axioms QECML.pMLPlanar_tendsto_zero_of_conclQ103
+#print axioms QECML.pMLPlanar_exp_decay_of_conclQ103
+#print axioms QECML.cert_confidence_seq_iut
+#print axioms QECML.cert_confidence_seq_iut_unif
+#print axioms QECML.S3Fam.certified_seqK_iut
+#print axioms QECML.theoremB_certified_q103_seq
+#print axioms QECML.threshold_q103_general_certified_seq
+#print axioms QECML.theoremB_certified_q103
+#print axioms QECML.threshold_q103_certified
+#print axioms QECML.cp_q103
+#print axioms QECML.cp_accept_q103_j1
+#print axioms QECML.cp_accept_q103_j2
+#print axioms QECML.cp_accept_q103_j3
+#print axioms QECML.cp_reject_q103_j1
+#print axioms QECML.cp_reject_q103_j2
+#print axioms QECML.cp_reject_q103_j3
+
+-- the accepted counts of the q = 0.103 certificate, the certified statements instantiated with them, and the quoted
+-- Clopper–Pearson upper bounds
+#print axioms QECML.obs_accept_q103
+#print axioms QECML.obs_first_q103
+#print axioms QECML.obs_cp_q103
+#print axioms QECML.obs_in_accept_q103
+#print axioms QECML.theoremB_certified_q103_obs
+#print axioms QECML.threshold_q103_certified_obs
+#print axioms QECML.cp_upper_q103_bulk
+#print axioms QECML.cp_upper_q103_L0
+#print axioms QECML.cp_upper_q103_L1_R0
+#print axioms QECML.cp_upper_q103_L2
+#print axioms QECML.cp_upper_q103_R1
+#print axioms QECML.cp_upper_q103_R2
+#print axioms QECML.cp_tight_q103_bulk
+#print axioms QECML.cp_tight_q103_L0
+#print axioms QECML.cp_tight_q103_L1_R0
+#print axioms QECML.cp_tight_q103_L2
+#print axioms QECML.cp_tight_q103_R1
+#print axioms QECML.cp_tight_q103_R2

@@ -16,7 +16,7 @@ Section 2. The registrations, programs, certificate data and check outputs are i
 
 Each Lean tree has a README with build instructions. All three use Lean 4.35.0-rc3 and Mathlib commit c55e6e786f49,
 pinned by `lean-toolchain` and `lake-manifest.json`. In `lean_ml/` and in `lean_d1/`, `bash scripts/build.sh` builds
-the library and prints the axioms of the main theorems, in about 7.5 and 9 minutes on one core. In
+the library and prints the axioms of the main theorems, in about 8.5 and 9 minutes on one core. In
 `lean_counting/`, the modules of the general argument build in a few minutes; the data and kernel check modules of the
 large certificates are regenerated from the certificate files in the data record, as `lean_counting/README.md`
 explains.
