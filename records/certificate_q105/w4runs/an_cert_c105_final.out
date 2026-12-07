@@ -1,0 +1,59 @@
+an_cert_c105: design pw_s3_c105_FINAL, q 0.105, L 650, R 974; types bulk L0 L1 L2 R0 R1 R2; chunk 40; frames bulk 3752, L 628, R 628; alpha_type 1e-09, alpha_look 3.33333e-10; results REDACTED_PATH/cert105/c105_merged
+type bulk: n_max 150,080, eps* 0.000362
+  look 1: n_j 75,040 (1,876 chunks), c_j 1, kmax 1, BinomCDF(c_j; n_j, eps*) 4.47e-11, CP(c_j) 0.0003342103, margin 2.78e-05
+  look 2: n_j 112,560 (2,814 chunks), c_j 7, kmax 7, BinomCDF(c_j; n_j, eps*) 8.898e-11, CP(c_j) 0.0003478638, margin 1.41e-05
+  look 3: n_j 150,080 (3,752 chunks), c_j 15, kmax 15, BinomCDF(c_j; n_j, eps*) 2.808e-10, CP(c_j) 0.0003604337, margin 1.57e-06
+  union 4.144e-10 (<= alpha_type 1e-09: yes)
+type L0: n_max 25,120, eps* 0.0017376
+  look 1: n_j 12,560 (314 chunks), c_j 0, kmax 0, BinomCDF(c_j; n_j, eps*) 3.263e-10, CP(c_j) 0.001735902, margin 1.7e-06
+  look 2: n_j 18,840 (471 chunks), c_j 4, kmax 4, BinomCDF(c_j; n_j, eps*) 3.219e-10, CP(c_j) 0.001735507, margin 2.09e-06
+  look 3: n_j 25,120 (628 chunks), c_j 9, kmax 9, BinomCDF(c_j; n_j, eps*) 2.14e-10, CP(c_j) 0.001715537, margin 2.21e-05
+  union 8.622e-10 (<= alpha_type 1e-09: yes)
+type L1: n_max 25,120, eps* 0.0017376
+  look 1: n_j 12,560 (314 chunks), c_j 0, kmax 0, BinomCDF(c_j; n_j, eps*) 3.263e-10, CP(c_j) 0.001735902, margin 1.7e-06
+  look 2: n_j 18,840 (471 chunks), c_j 4, kmax 4, BinomCDF(c_j; n_j, eps*) 3.219e-10, CP(c_j) 0.001735507, margin 2.09e-06
+  look 3: n_j 25,120 (628 chunks), c_j 9, kmax 9, BinomCDF(c_j; n_j, eps*) 2.14e-10, CP(c_j) 0.001715537, margin 2.21e-05
+  union 8.622e-10 (<= alpha_type 1e-09: yes)
+type L2: n_max 25,120, eps* 0.0017376
+  look 1: n_j 12,560 (314 chunks), c_j 0, kmax 0, BinomCDF(c_j; n_j, eps*) 3.263e-10, CP(c_j) 0.001735902, margin 1.7e-06
+  look 2: n_j 18,840 (471 chunks), c_j 4, kmax 4, BinomCDF(c_j; n_j, eps*) 3.219e-10, CP(c_j) 0.001735507, margin 2.09e-06
+  look 3: n_j 25,120 (628 chunks), c_j 9, kmax 9, BinomCDF(c_j; n_j, eps*) 2.14e-10, CP(c_j) 0.001715537, margin 2.21e-05
+  union 8.622e-10 (<= alpha_type 1e-09: yes)
+type R0: n_max 25,120, eps* 0.0017376
+  look 1: n_j 12,560 (314 chunks), c_j 0, kmax 0, BinomCDF(c_j; n_j, eps*) 3.263e-10, CP(c_j) 0.001735902, margin 1.7e-06
+  look 2: n_j 18,840 (471 chunks), c_j 4, kmax 4, BinomCDF(c_j; n_j, eps*) 3.219e-10, CP(c_j) 0.001735507, margin 2.09e-06
+  look 3: n_j 25,120 (628 chunks), c_j 9, kmax 9, BinomCDF(c_j; n_j, eps*) 2.14e-10, CP(c_j) 0.001715537, margin 2.21e-05
+  union 8.622e-10 (<= alpha_type 1e-09: yes)
+type R1: n_max 25,120, eps* 0.0017376
+  look 1: n_j 12,560 (314 chunks), c_j 0, kmax 0, BinomCDF(c_j; n_j, eps*) 3.263e-10, CP(c_j) 0.001735902, margin 1.7e-06
+  look 2: n_j 18,840 (471 chunks), c_j 4, kmax 4, BinomCDF(c_j; n_j, eps*) 3.219e-10, CP(c_j) 0.001735507, margin 2.09e-06
+  look 3: n_j 25,120 (628 chunks), c_j 9, kmax 9, BinomCDF(c_j; n_j, eps*) 2.14e-10, CP(c_j) 0.001715537, margin 2.21e-05
+  union 8.622e-10 (<= alpha_type 1e-09: yes)
+type R2: n_max 25,120, eps* 0.0017376
+  look 1: n_j 12,560 (314 chunks), c_j 0, kmax 0, BinomCDF(c_j; n_j, eps*) 3.263e-10, CP(c_j) 0.001735902, margin 1.7e-06
+  look 2: n_j 18,840 (471 chunks), c_j 4, kmax 4, BinomCDF(c_j; n_j, eps*) 3.219e-10, CP(c_j) 0.001735507, margin 2.09e-06
+  look 3: n_j 25,120 (628 chunks), c_j 9, kmax 9, BinomCDF(c_j; n_j, eps*) 2.14e-10, CP(c_j) 0.001715537, margin 2.21e-05
+  union 8.622e-10 (<= alpha_type 1e-09: yes)
+ledger REDACTED_PATH/cert105/ops/state_c105/queue/assigned.txt sha256 a78c75f6ea212ee3b3cf03574858d46cb5c09253830a8673e400ee78c7ceba59 (3128 jobs); master job files: machine00.jobs 1a050a6e07f21df90132a170a5e9f5096c3263459e53e4acd5076ddc47a691cf; machine01.jobs d26a5323a93757c15328310c5aa63347a69af042cbc59f5d5237d021a307468f; machine10.jobs 7120f9ce42527f5fa0d4c62ba142228289f015af8ea9215ca1ed7db7ffc089c7; machine11.jobs 7ebaf6da6b27daeb91bc2a18fb0af0ccf67642c43a3c32ed8f682d7cc657cd97; machine12.jobs 5aceba84936df910c1b7d80b44953665d2cd31cdcb7d249bcdda0d497610adf1; machine13.jobs 036b7f1397f4d8d374819e43d1da6a7ab643d86d41cbdec9fb00a253936590d9; machine14.jobs 2f1d3766e8d34d84bcd29350c6f414d2cf0af4e8467e98bd71a9992c86cfc5af; machine15.jobs e93a7987bf28a2fec1b1cb28290e0e8035363da2880b4f8001bd499a7a9ceb58; machine16.jobs 08d2542c415520f4acacc3d4a800b05d58bebb36a4e53fe641121a521d9dfc34; machine17.jobs c7bd99746900320e92d2fa7c05a910c7c98c04af6c04faccce8787f86ae5e31f; machine18.jobs 20d721c41893c03ced28f023d4ae1c72023c8076782ea2019beb0fe1a4558ac1; machine02.jobs be7bfb68ea853e834f36a5e1e2fa851affd414f44dfbf4449edc9ab28cf43ad6; machine03.jobs 2031c3c3a4039f5ec4d5da9857d86e584c52cac26c467f8d071ec3d184385f40; machine04.jobs 2f403747ac773e1d385f803eb08c602c2ef0382be162753c221c9a50f87d399c; machine05.jobs 31779508e9fd0144157336606a6fdfb945ba8bc36da436d37ff2d6964ff3566f; machine06.jobs 5f5a6945cbd55c045d7bdeaa0ebcd5d03cc05f78045da85a6cbec04c0be39cfe; machine07.jobs cb24659749fdcf3b0370103f22d3cbdbd39913d6563843cf5d481d4464147e80; machine08.jobs 8b797f918043a73bce7011d70b37c8717c7d44f1a53cdc13a510cc4b0d318c06; machine09.jobs 4c61331013b3522e90c87f4a207e5202823c635cda40a565cbc1077a835d48e1
+  bulk look 1: n_j 75,040 k_j 2 c_j 1 CP 0.0003711309
+  bulk look 2: n_j 112,560 k_j 4 c_j 7 CP 0.0002906691
+VERDICT bulk ACCEPT 2
+  L0 look 1: n_j 12,560 k_j 2 c_j 0 CP 0.002215431
+  L0 look 2: n_j 18,840 k_j 2 c_j 4 CP 0.001477461
+VERDICT L0 ACCEPT 2
+  L1 look 1: n_j 12,560 k_j 1 c_j 0 CP 0.001995154
+  L1 look 2: n_j 18,840 k_j 1 c_j 4 CP 0.001330528
+VERDICT L1 ACCEPT 2
+  L2 look 1: n_j 12,560 k_j 2 c_j 0 CP 0.002215431
+  L2 look 2: n_j 18,840 k_j 2 c_j 4 CP 0.001477461
+VERDICT L2 ACCEPT 2
+  R0 look 1: n_j 12,560 k_j 1 c_j 0 CP 0.001995154
+  R0 look 2: n_j 18,840 k_j 2 c_j 4 CP 0.001477461
+VERDICT R0 ACCEPT 2
+  R1 look 1: n_j 12,560 k_j 0 c_j 0 CP 0.001735902
+VERDICT R1 ACCEPT 1
+  R2 look 1: n_j 12,560 k_j 0 c_j 0 CP 0.001735902
+VERDICT R2 ACCEPT 1
+go-halt log: c105 launch 2026-11-29T03:17:41Z
+kit log: every decision reproduced
+CERTIFICATE ACCEPTED: all 7 types accepted at some look (intersection-union test, alpha_type per type)

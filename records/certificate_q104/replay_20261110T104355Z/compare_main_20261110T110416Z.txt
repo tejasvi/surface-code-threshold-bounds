@@ -1,0 +1,3 @@
+independent comparison on REDACTED_NAME (every field except t_pw, maxrss_mb): {('bad', 'match'): 26, ('spot', 'match'): 7}
+bad samples confirmed bad in the record: 26
+mismatches: none

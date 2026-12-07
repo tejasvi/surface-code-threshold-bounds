@@ -1,0 +1,78 @@
+--- pm240_src/pymatching-2.4.0/src/pymatching/sparse_blossom/flooder/graph_fill_region.cc	2026-05-22 06:01:26.000000000 +0000
++++ pm240_fix_src/src/pymatching/sparse_blossom/flooder/graph_fill_region.cc	2026-11-06 01:12:23.297406038 +0000
+@@ -12,6 +12,10 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++#ifndef REDACTED_NAME_CHECK
++#define REDACTED_NAME_CHECK 0
++#endif
++#include <cstdlib>
+ #include "pymatching/sparse_blossom/flooder/graph_fill_region.h"
+ 
+ #include "pymatching/sparse_blossom/flooder/graph.h"
+@@ -19,6 +23,36 @@
+ 
+ using namespace pm;
+ 
++namespace {
++// REDACTED_NAME: visit r and its descendants in do_op_for_each_descendant_and_self's pre-order, passing f(d, s) the int32
++// sum of radius.y_intercept() over the blossom-parent path from d up to the new top (exclusive): the `total` that
++// DetectorNode::compute_wrapped_radius walks for every node in d->shell_area.
++template <typename F>
++void REDACTED_NAME_path_sums(GraphFillRegion *r, int32_t acc, bool include_self, const F &f) {
++    int32_t s = acc;
++    if (include_self) {
++        s += r->radius.y_intercept();
++    }
++    f(r, s);
++    for (RegionEdge &child : r->blossom_children) {
++        REDACTED_NAME_path_sums(child.region, s, true, f);
++    }
++}
++inline void REDACTED_NAME_set_node(DetectorNode *n, int32_t s) {
++    int32_t w = 0;
++    if (n->reached_from_source != nullptr) {
++        w = s - n->radius_of_arrival;
++    }
++    n->wrapped_radius_cached = w;
++#if REDACTED_NAME_CHECK
++    if (w != n->compute_wrapped_radius()) {
++        std::abort();
++    }
++#endif
++}
++}  // namespace
++
++
+ GraphFillRegion::GraphFillRegion()
+     : blossom_parent(nullptr),
+       blossom_parent_top(this),
+@@ -74,11 +108,11 @@
+ 
+ void GraphFillRegion::clear_blossom_parent() {
+     blossom_parent = nullptr;
+-    do_op_for_each_descendant_and_self([&](GraphFillRegion *descendant) {
++    REDACTED_NAME_path_sums(this, 0, false, [&](GraphFillRegion *descendant, int32_t s) {
+         descendant->blossom_parent_top = this;
+         for (DetectorNode *n : descendant->shell_area) {
+             n->region_that_arrived_top = this;
+-            n->wrapped_radius_cached = n->compute_wrapped_radius();
++            REDACTED_NAME_set_node(n, s);
+         }
+     });
+ }
+@@ -95,11 +129,11 @@
+ 
+ void GraphFillRegion::wrap_into_blossom(GraphFillRegion *new_blossom_parent_and_top) {
+     blossom_parent = new_blossom_parent_and_top;
+-    do_op_for_each_descendant_and_self([&](GraphFillRegion *descendant) {
++    REDACTED_NAME_path_sums(this, 0, true, [&](GraphFillRegion *descendant, int32_t s) {
+         descendant->blossom_parent_top = new_blossom_parent_and_top;
+         for (DetectorNode *n : descendant->shell_area) {
+             n->region_that_arrived_top = new_blossom_parent_and_top;
+-            n->wrapped_radius_cached = n->compute_wrapped_radius();
++            REDACTED_NAME_set_node(n, s);
+         }
+     });
+ }

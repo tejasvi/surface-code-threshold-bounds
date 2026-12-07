@@ -1,0 +1,1294 @@
+{
+ "name": "pw_s3_c105_FINAL",
+ "status": "q = .105 certificate registration (frames, tree_k10pin, M4)",
+ "drafted": "2026-11-29T03:02:59Z",
+ "kind": "frames",
+ "q": 0.105,
+ "L": 650,
+ "R": 974,
+ "Rm": 974,
+ "mband": 975,
+ "types": [
+  "bulk",
+  "L0",
+  "L1",
+  "L2",
+  "R0",
+  "R1",
+  "R2"
+ ],
+ "frames": {
+  "bulk": 3752,
+  "L": 628,
+  "R": 628
+ },
+ "chunk": 40,
+ "n": {
+  "bulk": 120000,
+  "L0": 20000,
+  "L1": 20000,
+  "L2": 20000,
+  "R0": 20000,
+  "R1": 20000,
+  "R2": 20000
+ },
+ "n_max": {
+  "bulk": 150080,
+  "L0": 25120,
+  "L1": 25120,
+  "L2": 25120,
+  "R0": 25120,
+  "R1": 25120,
+  "R2": 25120
+ },
+ "looks": {
+  "bulk": [
+   {
+    "j": 1,
+    "n": 75040,
+    "chunks": 1876,
+    "c": 1
+   },
+   {
+    "j": 2,
+    "n": 112560,
+    "chunks": 2814,
+    "c": 7
+   },
+   {
+    "j": 3,
+    "n": 150080,
+    "chunks": 3752,
+    "c": 15
+   }
+  ],
+  "L0": [
+   {
+    "j": 1,
+    "n": 12560,
+    "chunks": 314,
+    "c": 0
+   },
+   {
+    "j": 2,
+    "n": 18840,
+    "chunks": 471,
+    "c": 4
+   },
+   {
+    "j": 3,
+    "n": 25120,
+    "chunks": 628,
+    "c": 9
+   }
+  ],
+  "L1": [
+   {
+    "j": 1,
+    "n": 12560,
+    "chunks": 314,
+    "c": 0
+   },
+   {
+    "j": 2,
+    "n": 18840,
+    "chunks": 471,
+    "c": 4
+   },
+   {
+    "j": 3,
+    "n": 25120,
+    "chunks": 628,
+    "c": 9
+   }
+  ],
+  "L2": [
+   {
+    "j": 1,
+    "n": 12560,
+    "chunks": 314,
+    "c": 0
+   },
+   {
+    "j": 2,
+    "n": 18840,
+    "chunks": 471,
+    "c": 4
+   },
+   {
+    "j": 3,
+    "n": 25120,
+    "chunks": 628,
+    "c": 9
+   }
+  ],
+  "R0": [
+   {
+    "j": 1,
+    "n": 12560,
+    "chunks": 314,
+    "c": 0
+   },
+   {
+    "j": 2,
+    "n": 18840,
+    "chunks": 471,
+    "c": 4
+   },
+   {
+    "j": 3,
+    "n": 25120,
+    "chunks": 628,
+    "c": 9
+   }
+  ],
+  "R1": [
+   {
+    "j": 1,
+    "n": 12560,
+    "chunks": 314,
+    "c": 0
+   },
+   {
+    "j": 2,
+    "n": 18840,
+    "chunks": 471,
+    "c": 4
+   },
+   {
+    "j": 3,
+    "n": 25120,
+    "chunks": 628,
+    "c": 9
+   }
+  ],
+  "R2": [
+   {
+    "j": 1,
+    "n": 12560,
+    "chunks": 314,
+    "c": 0
+   },
+   {
+    "j": 2,
+    "n": 18840,
+    "chunks": 471,
+    "c": 4
+   },
+   {
+    "j": 3,
+    "n": 25120,
+    "chunks": 628,
+    "c": 9
+   }
+  ]
+ },
+ "eps_star": {
+  "bulk": 0.000362,
+  "L0": 0.0017376,
+  "L1": 0.0017376,
+  "L2": 0.0017376,
+  "R0": 0.0017376,
+  "R1": 0.0017376,
+  "R2": 0.0017376
+ },
+ "levels": "M3c",
+ "alpha_type": 1e-09,
+ "alpha_look": 3.3333333333333337e-10,
+ "decision": {
+  "file": "reg/decide_q105_r1_out.txt",
+  "sha256": "REDACTED_SHA256",
+  "line": "DECISION: L = 650, bulk n = 120000, edge n = 20000, risk 0.0599, worst case $4,367, total $9,537 <= $14,000 (levels M3c)",
+  "[internal cost accounting omitted]": "[internal cost accounting omitted]"
+ },
+ "threads": 3,
+ "driver": "thr_driver.py",
+ "frame_driver": {
+  "file": "s1drv/s1drv.py",
+  "replay": "s1drv/s1replay.py"
+ },
+ "engine": "code_r2",
+ "file_prefix": "c105",
+ "seed_base": 2067805039147059007,
+ "seed_step_type": 1000000,
+ "seed_rule": "seed = 2067805039147059007 + 1000000 x i_k + chunk, i_k = 0, 1, 2 for the frame kinds bulk-only, L, R; chunk = 0 .. N_k - 1",
+ "seed_record": {
+  "file": "reg/SEED_DRAW_c105.json",
+  "sha256": "REDACTED_SHA256"
+ },
+ "look_design": {
+  "file": "reg/LOOK_DESIGN_c105.json",
+  "sha256": "a90772170407dec5d78709c4b07d932d8b52ff095f1a7ca1ba7a64be9e7fa82e"
+ },
+ "memory_max_gb": {
+  "bulk": 83,
+  "L": 109,
+  "R": 106
+ },
+ "memory_gates": {
+  "bulk": "gates/C-S1-B2@bulk.txt",
+  "L": "gates/C-S1-B2@L.txt",
+  "R": "gates/C-S1-B2@R.txt"
+ },
+ "nw_per_box": 37,
+ "cap_gb": 2600,
+ "watchdog": {
+  "job_maxsec": 157400,
+  "sample_maxsec": 16300,
+  "rerun_maxsec": 12200
+ },
+ "watchdog_rule": "C2's limits x r = 1.8207 (largest C-S1-B2 t_pw_s 714.8 / C2-G6@bulk t_pw_s 392.6), rounded up to 100 s, never below C2's",
+ "canary_args": [
+  "0.102",
+  "8",
+  "15",
+  "15",
+  "16",
+  "60",
+  "777"
+ ],
+ "canary_sha256": {
+  "v1_replay_r.py": "ee9768c21de8725110bdd574c687069dfa366a104b383cb9a8b1d6467262814c",
+  "v1_replay_r.py@code_r2": "94a0e5766034fb6488fcbbfc2b3b2abe5350ed03b3f1b86780d9b008500d6d06"
+ },
+ "platform_refs": {
+  "base": "platform_ref.json",
+  "r2": "platform_r2_ref.json"
+ },
+ "gate_prefix": "C",
+ "launch_gates": [
+  {
+   "name": "C-LEAN",
+   "aliases": [],
+   "file": "gates/C-LEAN.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-LEAN commit=3d73a8cb79bb1823bac0aa04af47488920781652 theorem_b=theoremB_q105_M3c theorem_t=threshold_q105_M3c hyp=HstatKCol\\(2,0\\.105,4\\.8,3\\.62e-4\\) axioms=std3 audit=Q105M3C_AUDIT_3d73a8c_REDACTED_SHA audit_verdict=CONFIRMED replay=PASS replay_box=host15 c122=122/122$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.586: | 1 | C-LEAN | pre-freeze | the confirmed instance: 3d73a8cb79bb1823bac0aa04af47488920781652, theoremB_q105_M3c, threshold_q105_M3c, audit, replay |"
+  },
+  {
+   "name": "C-CPCERT",
+   "aliases": [],
+   "file": "gates/C-CPCERT.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-CPCERT commit=[0-9a-f]{40} parent=3d73a8cb79bb1823bac0aa04af47488920781652 modules=CPQ105U,CertQ105G,CertQ105 design=a9077217 levels=3\\.62e-4,1\\.7376e-3 alpha=1/1000000000 lean_types=L0,L1,L2,bulk,R2,R1,R0 n_bulk=120000 c_bulk=1,7,15 n_edge=20000 c_edge=0,4,9 cp_checks=[0-9]+ fail=0 build=ok leanchecker=ok axioms=std3$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.587: | 2 | C-CPCERT | pre-freeze | the CP cutoff certificates at the registered levels and n's, kernel-checked; pins the look_design JSON and this REG |"
+  },
+  {
+   "name": "C-A4QC",
+   "aliases": [],
+   "file": "gates/C-A4QC.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-A4QC engine=code_r2 pin=REDACTED_SHA base=REDACTED_SHA m4_paired_pct=-2\\.26 m4_gate_pct=-2\\.00 dd_within=21/21 dd_worst=4\\.31 dd_rule=4\\.35 legacy_bitwise=21/21$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.588: | 3 | C-A4QC | host00, pre-freeze | A4's QC against k8f (or \"A4 not adopted: pin k8f\") |"
+  },
+  {
+   "name": "C-PIN",
+   "aliases": [],
+   "file": "gates/C-PIN.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-PIN tree=REDACTED_SHA files=87 freeze=REDACTED_SHA build=REDACTED_SHA module=REDACTED_SHA lib=86ced69a shim=REDACTED_SHA params=192,8,96,2,384,64,64,1,256,128$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.589: | 4 | C-PIN | pre-freeze | the final pin's shas (SHA256SUMS REDACTED_SHA256, FREEZE, BUILD) |"
+  },
+  {
+   "name": "C-KEQ@650",
+   "aliases": [],
+   "file": "gates/C-KEQ@650.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-KEQ@650 q=0\\.105 L=650 R=974 Rm=974 mband=975 eng=code_r2 pin=REDACTED_SHA K=3,1 lines=21 boxes=2 hash=([0-9a-f]{16}) single=\\1$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.590: | 5 | C-KEQ@650 | boxes (M4), pre | K = 1 against K = 3 records equal at (650, 974) on the final engine |"
+  },
+  {
+   "name": "C-V1",
+   "aliases": [],
+   "file": "gates/C-V1.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-V1 q=0\\.105 kit=REDACTED_SHA geoms=8:11,16:23,24:35 eng=code_r2 types=7 identical=21/21 outs=[0-9a-f]{16}$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.591: | 6 | C-V1 / C-V2 / C-V5r2 / C-V6 | host00, pre-freeze | the V-suite at q = .105 on the final engine, each with its side-frame variant; C-V1's side part is covered by C-S1-G1..G3; C-V5r2's side part covers the L frame (5:6:6 and 5:6:4, targets L0, L1, L2, bulk) and the R frame (5:6:6 and 5:6:4, target R0, the columns at the right boundary) |"
+  },
+  {
+   "name": "C-V2",
+   "aliases": [],
+   "file": "gates/C-V2.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-V2 q=0\\.105 kit=REDACTED_SHA geoms=8:11,16:23,24:35 eng=code_r2 trials=30 seed=2102 mismatching=0 side=L,R,bulk side_trials=\\d+ side_mismatching=0 outs=[0-9a-f]{16}$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.591: | 6 | C-V1 / C-V2 / C-V5r2 / C-V6 | host00, pre-freeze | the V-suite at q = .105 on the final engine, each with its side-frame variant; C-V1's side part is covered by C-S1-G1..G3; C-V5r2's side part covers the L frame (5:6:6 and 5:6:4, targets L0, L1, L2, bulk) and the R frame (5:6:6 and 5:6:4, target R0, the columns at the right boundary) |"
+  },
+  {
+   "name": "C-V5r2",
+   "aliases": [],
+   "file": "gates/C-V5r2.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-V5r2 q=0\\.105 kit=REDACTED_SHA eng=code_r2 windows=\\d+ worst=\\S+ tol=1e-10 side=L5:6:6,L5:6:4,R5:6:6,R5:6:4 side_windows=\\d+ side_worst=\\S+ outs=[0-9a-f]{16}$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.591: | 6 | C-V1 / C-V2 / C-V5r2 / C-V6 | host00, pre-freeze | the V-suite at q = .105 on the final engine, each with its side-frame variant; C-V1's side part is covered by C-S1-G1..G3; C-V5r2's side part covers the L frame (5:6:6 and 5:6:4, targets L0, L1, L2, bulk) and the R frame (5:6:6 and 5:6:4, target R0, the columns at the right boundary) |"
+  },
+  {
+   "name": "C-V6",
+   "aliases": [],
+   "file": "gates/C-V6.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-V6 q=0\\.105 kit=REDACTED_SHA geoms=8:11,16:23,24:35 eng=code_r2 types=7 decodes=6300 seed=6102 mismatches=0 side=L,R,bulk side_decodes=\\d+ side_mismatches=0 outs=[0-9a-f]{16}$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.591: | 6 | C-V1 / C-V2 / C-V5r2 / C-V6 | host00, pre-freeze | the V-suite at q = .105 on the final engine, each with its side-frame variant; C-V1's side part is covered by C-S1-G1..G3; C-V5r2's side part covers the L frame (5:6:6 and 5:6:4, targets L0, L1, L2, bulk) and the R frame (5:6:6 and 5:6:4, target R0, the columns at the right boundary) |"
+  },
+  {
+   "name": "C-V3",
+   "aliases": [],
+   "file": "gates/C-V3.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-V3 q=0\\.105 L=24 R=35 mband=36 eng=code_r2 kit=REDACTED_SHA runs=\\d+ rm=35,23 seeds=3110-\\d+,3130-\\d+ event_mismatches=0 window_mismatches=0 windows=\\d+ side=L,R side_runs=\\d+ side_mismatches=0$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.592: | 7 | C-V3 / C-V4 | boxes (M4), pre | V3 and V4 at (24, 35), with side-frame variants (S1's B3); V4's validity-only reference levels use the fixed reference REDACTED_NAME_v4fix_v3.py (sha256 REDACTED_SHA), an exact solver in place of PyMatching 2.4.0, which hangs on seed 4104 (Sec. 5) |"
+  },
+  {
+   "name": "C-V4",
+   "aliases": [],
+   "file": "gates/C-V4.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-V4 q=0\\.105 L=24 R=35 Rm=35 mband=36 eng=code_r2 kit=REDACTED_SHA blocks=8x8 samples=20 seeds=4102,4104 block_event_mismatches=0 block_events=\\d+ invalid=0 side=L,R side_samples=\\d+ side_mismatches=0$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.592: | 7 | C-V3 / C-V4 | boxes (M4), pre | V3 and V4 at (24, 35), with side-frame variants (S1's B3); V4's validity-only reference levels use the fixed reference REDACTED_NAME_v4fix_v3.py (sha256 REDACTED_SHA), an exact solver in place of PyMatching 2.4.0, which hangs on seed 4104 (Sec. 5) |"
+  },
+  {
+   "name": "C-V1F@650",
+   "aliases": [],
+   "file": "gates/C-V1F@650.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-V1F@650 q=0\\.105 L=650 R=974 Rm=974 mband=975 eng=code_r2 pin=REDACTED_SHA lines=21 boxes=2 boxA=([0-9a-f]{16}) boxB=\\1 base=([0-9a-f]{16}|none)$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.593: | 8 | C-V1F@650 | boxes (M4), pre | V1-final at (650, 974) on two M4 boxes |"
+  },
+  {
+   "name": "C-V6@650",
+   "aliases": [],
+   "file": "gates/C-V6@650.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-V6@650 q=0\\.105 L=650 R=974 Rm=974 mband=975 eng=code_r2 pin=REDACTED_SHA samples=21 mismatches=0$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.594: | 9 | C-V6@650 | boxes (M4), pre | V6's gauge test at (650, 974) |"
+  },
+  {
+   "name": "C-PLAT-M4",
+   "aliases": [],
+   "file": "gates/C-PLAT-M4.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-PLAT-M4 pin=REDACTED_SHA cpu=INTEL\\(R\\) XEON\\(R\\) PLATINUM 8581C CPU @ 2\\.10GHz vcpus=224 coretype=REDACTED_BLAS_KERNEL numpy=2\\.5\\.4 scipy=1\\.18\\.1 pymatching=2\\.4\\.0 openblas=432e1c17 record=[0-9a-f]{8}$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.595: | 10 | C-PLAT-M4 / C-CAN-M4 | boxes (M4), pre | the final pin's M4 platform record and canary hashes (MG-2) |"
+  },
+  {
+   "name": "C-CAN-M4",
+   "aliases": [],
+   "file": "gates/C-CAN-M4.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-CAN-M4 pin=REDACTED_SHA args=0\\.102,8,15,15,16,60,777 v1r=[0-9a-f]{8} v1r2=[0-9a-f]{8}$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.595: | 10 | C-PLAT-M4 / C-CAN-M4 | boxes (M4), pre | the final pin's M4 platform record and canary hashes (MG-2) |"
+  },
+  {
+   "name": "C-S1-G1",
+   "aliases": [],
+   "file": "gates/C-S1-G1.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-S1-G1 q=0\\.105 kit=REDACTED_SHA geoms=16:23,24:35 eng=code_r2 draws=800 comparisons=3200 mismatches=0 outs=[0-9a-f]{16}$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.596: | 11 | C-S1-G1 / C-S1-G2 / C-S1-G3 | host00, pre-freeze | S1's identity gate on the final engine; any mismatch kills |"
+  },
+  {
+   "name": "C-S1-G2",
+   "aliases": [],
+   "file": "gates/C-S1-G2.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-S1-G2 q=0\\.105 kit=REDACTED_SHA geoms=16:23,24:35 eng=code_r2 subsets=14x2 draws=1120 mismatches=0 outs=[0-9a-f]{16}$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.596: | 11 | C-S1-G1 / C-S1-G2 / C-S1-G3 | host00, pre-freeze | S1's identity gate on the final engine; any mismatch kills |"
+  },
+  {
+   "name": "C-S1-G3",
+   "aliases": [],
+   "file": "gates/C-S1-G3.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-S1-G3 q=0\\.105 kit=REDACTED_SHA geoms=16:23,24:35 eng=code_r2 draws=400 mismatches=0 outs=[0-9a-f]{16}$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.596: | 11 | C-S1-G1 / C-S1-G2 / C-S1-G3 | host00, pre-freeze | S1's identity gate on the final engine; any mismatch kills |"
+  },
+  {
+   "name": "C-S1-B1",
+   "aliases": [],
+   "file": "gates/C-S1-B1.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-S1-B1 q=0\\.105 L=650 R=974 eng=code_r2 kit=REDACTED_SHA side_draws=40 subset_draws=\\d+ bulk_draws=10 mismatches=0 outs=[0-9a-f]{16}$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.597: | 12 | C-S1-B1 | boxes (M4), pre | event equality at (650, 974) |"
+  },
+  {
+   "name": "C-S1-B2@bulk",
+   "aliases": [
+    "C-S1-B2",
+    "C-G6"
+   ],
+   "file": "gates/C-S1-B2@bulk.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-S1-B2 q=0\\.105 kind=bulk L=650 R=974 eng=code_r2 K=3 samples=3 jobkinds=bulk-only peak_rss_mb=\\d+ t_pw_s=\\d+\\.\\d memorymax=\\d+$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.598: | 13 | C-S1-B2@bulk / C-S1-B2@L / C-S1-B2@R (C-G6 per frame kind) | boxes (M4), pre | MemoryMax and jobs per box per frame kind over its job kinds: bulk-only; L and R each full, riderless and adaptive-union (7 job kinds x 3 samples at K = 3) |"
+  },
+  {
+   "name": "C-S1-B2@L",
+   "aliases": [
+    "C-S1-B2",
+    "C-G6"
+   ],
+   "file": "gates/C-S1-B2@L.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-S1-B2 q=0\\.105 kind=L L=650 R=974 eng=code_r2 K=3 samples=3 jobkinds=full,riderless,union peak_rss_mb=\\d+ t_pw_s=\\d+\\.\\d memorymax=\\d+$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.598: | 13 | C-S1-B2@bulk / C-S1-B2@L / C-S1-B2@R (C-G6 per frame kind) | boxes (M4), pre | MemoryMax and jobs per box per frame kind over its job kinds: bulk-only; L and R each full, riderless and adaptive-union (7 job kinds x 3 samples at K = 3) |"
+  },
+  {
+   "name": "C-S1-B2@R",
+   "aliases": [
+    "C-S1-B2",
+    "C-G6"
+   ],
+   "file": "gates/C-S1-B2@R.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-S1-B2 q=0\\.105 kind=R L=650 R=974 eng=code_r2 K=3 samples=3 jobkinds=full,riderless,union peak_rss_mb=\\d+ t_pw_s=\\d+\\.\\d memorymax=\\d+$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.598: | 13 | C-S1-B2@bulk / C-S1-B2@L / C-S1-B2@R (C-G6 per frame kind) | boxes (M4), pre | MemoryMax and jobs per box per frame kind over its job kinds: bulk-only; L and R each full, riderless and adaptive-union (7 job kinds x 3 samples at K = 3) |"
+  },
+  {
+   "name": "C-S1-K2",
+   "aliases": [],
+   "file": "gates/C-S1-K2.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-S1-K2 q=0\\.105 L=650 R=974 eng=code_r2 K=3 slots=16 frame_t_s=\\d+\\.\\d,\\d+\\.\\d singles_t_s=\\d+\\.\\d,\\d+\\.\\d ratio=0\\.\\d{3},0\\.\\d{3} bound=0\\.75 reprice=(yes|no)$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.599: | 14 | C-S1-K2 | boxes (M4), pre | frame mean time <= 0.75 x its four targets' single-type times, with its 16 jobs at once (slots=16; Sec. 0's disclosure); reprice=yes triggers Sec. 0's repricing |"
+  },
+  {
+   "name": "C-G1",
+   "aliases": [],
+   "file": "gates/C-G1.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-G1 q=0\\.105 L=650 R=974 Rm=974 mband=975 eng=code_r2 kind=frames equivalence=(\\d+)/\\1$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.600: | 15 | C-G1 / C-G2 / C-G3 / C-G8 | boxes (M4), pre | driver equivalence, resume, the stall gate at q = 0.102 (24, 35), the g8 re-test, on the final kit |"
+  },
+  {
+   "name": "C-G2",
+   "aliases": [],
+   "file": "gates/C-G2.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-G2 q=0\\.105 L=650 R=974 Rm=974 mband=975 eng=code_r2 kind=frames resume=2/2$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.600: | 15 | C-G1 / C-G2 / C-G3 / C-G8 | boxes (M4), pre | driver equivalence, resume, the stall gate at q = 0.102 (24, 35), the g8 re-test, on the final kit |"
+  },
+  {
+   "name": "C-G3",
+   "aliases": [],
+   "file": "gates/C-G3.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-G3 q=0\\.102 L=24 R=35 Rm=35 mband=36 seed=9412404 cap=\\d+ n=\\d+ code_r2_allowed=yes$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.600: | 15 | C-G1 / C-G2 / C-G3 / C-G8 | boxes (M4), pre | driver equivalence, resume, the stall gate at q = 0.102 (24, 35), the g8 re-test, on the final kit |"
+  },
+  {
+   "name": "C-G8",
+   "aliases": [],
+   "file": "gates/C-G8.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-G8 kit=REDACTED_SHA g8=kit_fault_stop steps=(\\d+) ok=\\1$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.600: | 15 | C-G1 / C-G2 / C-G3 / C-G8 | boxes (M4), pre | driver equivalence, resume, the stall gate at q = 0.102 (24, 35), the g8 re-test, on the final kit |"
+  },
+  {
+   "name": "C-KITTEST",
+   "aliases": [],
+   "file": "gates/C-KITTEST.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-KITTEST kit=REDACTED_SHA steps=9 ok=9 multi_target=ok curtailed=ok sealed=ok$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.601: | 16 | C-KITTEST | host00, pre-freeze | the kit TEST: multi-target records, curtailed continue and fail, the sealed-record planted test |"
+  },
+  {
+   "name": "C-LOOKTEST",
+   "aliases": [],
+   "file": "gates/C-LOOKTEST.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-LOOKTEST kit=REDACTED_SHA look=REDACTED_SHA L=650 levels=M3c n=120000,20000 c_bulk=1,7,15 c_edge=0,4,9 scenarios=7 ok=7$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.602: | 17 | C-LOOKTEST | host00, after the fill | the pinned look program at the registered sizes, levels and c_j |"
+  },
+  {
+   "name": "C-SEED",
+   "aliases": [],
+   "file": "gates/C-SEED.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-SEED q=0\\.105 base=2067805039147059007 block=2067805039147059007\\.\\.\\d+ formula=2067805039147059007\\+1000000xkind\\+chunk kinds=3 chunks=5008 draws=\\d+ record=[0-9a-f]{8} ranges=\\d+ disjoint$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.603: | 18 | C-SEED | pre-freeze | the drawn block is disjoint from every used range (C2's included), on the frame-kind formula |"
+  },
+  {
+   "name": "C-REPLAY-K8",
+   "aliases": [],
+   "file": "gates/C-REPLAY-K8.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-REPLAY-K8 q=0\\.102/0\\.103 engine=code_r2 pin=REDACTED_SHA replays=1566/1566 g2a=73 g2bwo=642 g2s=1 d150=150 n1=700 missing=0 other=0 pin_dd=\\d+ stored_dd=\\d+ changed=\\d+ adjudicated=\\d+ dd_pin=\\d+ dd_stored=\\d+ dd_neither=\\d+$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.604: | 19 | C-REPLAY-K8 | boxes (M4), pre | item 2's (k8's) replays, folded into the final pin's replays |"
+  },
+  {
+   "name": "C-FREEZE",
+   "aliases": [],
+   "file": "gates/C-FREEZE.txt",
+   "phase": "pre",
+   "scope": "run",
+   "line": "first",
+   "pass": "^PASS C-FREEZE reg_manifest=[0-9a-f]{8} reg_ots=ok kit_manifest=REDACTED_SHA kit_ots=ok lean=[0-9a-f]{8}$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.605: | 20 | C-FREEZE | run, pre | this REG's manifest and the kit's (REDACTED_SHA256), each with its OTS stamp; Sec. 1's Lean citation equals C-LEAN's record |"
+  },
+  {
+   "name": "C-PINS",
+   "aliases": [],
+   "file": "gates_box/{box}/C-PINS.txt",
+   "phase": "pre",
+   "scope": "box",
+   "line": "first",
+   "pass": "^PASS C-PINS box=qec-m4-[0-9]{2} build=REDACTED_SHA freeze=REDACTED_SHA pin_record=REDACTED_SHA tree_manifest=REDACTED_SHA$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.606: | 21 | C-PINS / C-PLAT / C-CAN | every box, before its first chunk | the pin's shas; the M4 platform record; the M4 canary |"
+  },
+  {
+   "name": "C-PLAT",
+   "aliases": [],
+   "file": "gates_box/{box}/C-PLAT.txt",
+   "phase": "pre",
+   "scope": "box",
+   "line": "first",
+   "pass": "^PASS C-PLAT box=qec-m4-[0-9]{2} platform=([0-9a-f]{8}) kit=\\1 r2=([0-9a-f]{8}) kit_r2=\\2$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.606: | 21 | C-PINS / C-PLAT / C-CAN | every box, before its first chunk | the pin's shas; the M4 platform record; the M4 canary |"
+  },
+  {
+   "name": "C-CAN",
+   "aliases": [],
+   "file": "gates_box/{box}/C-CAN.txt",
+   "phase": "pre",
+   "scope": "box",
+   "line": "first",
+   "pass": "^PASS C-CAN box=qec-m4-[0-9]{2} canary=v1_replay_r q=0\\.102 L=8 R=15 n=60 seed=777 v1r=ee9768c2 v1r2=94a0e576$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.606: | 21 | C-PINS / C-PLAT / C-CAN | every box, before its first chunk | the pin's shas; the M4 platform record; the M4 canary |"
+  },
+  {
+   "name": "C-SRC",
+   "aliases": [],
+   "file": "gates_box/{box}/C-SRC.txt",
+   "phase": "pre",
+   "scope": "box",
+   "line": "first",
+   "pass": "^PASS C-SRC box=qec-m4-[0-9]{2} REDACTED_NAME_src=(present|absent) wdcore=REDACTED_SHA ccwin=REDACTED_SHA fullcode=REDACTED_SHA pyc=(ok|none)$",
+   "source": "REG_q105_v1.md (REDACTED_SHA) l.607: | 22 | C-SRC | every box, at launch (REDACTED_NAME's pre-launch check) | the engine's shadowing path: REDACTED_NAME_src present or absent, and wdcore, ccwin and fullcode resolve to the snapshot's files (REDACTED_SHA, REDACTED_SHA, REDACTED_SHA), with any .pyc there compile-equal to its source; the probe (ops/c_src_probe_c105_v1.py) also checks that the outside folder holds only wdcore.py and its cache, that every module the engine loads comes from the snapshot, the standard library, site-packages or that wdcore.py, and that each loaded module's .pyc in the snapshot is compile-equal to its source; the launcher refuses a box without a C-SRC PASS |"
+  }
+ ],
+ "launch_gates_source": {
+  "file": "reg/launch_gates_q105.json",
+  "sha256": "REDACTED_SHA256"
+ },
+ "pins": {
+  "tree_manifest": {
+   "file": "pins/tree.SHA256SUMS",
+   "sha256": "REDACTED_SHA256"
+  },
+  "records": {
+   "freeze": {
+    "file": "pins/tree_k10pin.FREEZE.txt",
+    "sha256": "REDACTED_SHA256"
+   },
+   "pin_record": {
+    "file": "pins/A4_PIN_k10_v1.md",
+    "sha256": "REDACTED_SHA256"
+   },
+   "build": {
+    "file": "pins/BUILD_libskew_selinv_k10.txt",
+    "sha256": "REDACTED_SHA256"
+   }
+  },
+  "tree_files": 87
+ },
+ "engine_tree": {
+  "dir": "REDACTED_PATH/A/REDACTED_NAME_REDACTED_LABEL/pin_k10/tree_k10pin",
+  "manifest_sha256": "REDACTED_SHA256"
+ },
+ "fleet": {
+  "boxes": [
+   "node01",
+   "node02",
+   "node03",
+   "node04",
+   "node05",
+   "node06",
+   "node21",
+   "node22",
+   "node23",
+   "node24",
+   "node25",
+   "node26",
+   "node27",
+   "node28",
+   "node29",
+   "node30",
+   "node31",
+   "node32",
+   "node33"
+  ],
+  "zones": {
+   "node01": "REDACTED_ZONE",
+   "node02": "REDACTED_ZONE",
+   "node03": "REDACTED_ZONE",
+   "node04": "REDACTED_ZONE",
+   "node05": "REDACTED_ZONE",
+   "node06": "REDACTED_ZONE",
+   "node21": "REDACTED_ZONE",
+   "node22": "REDACTED_ZONE",
+   "node23": "REDACTED_ZONE",
+   "node24": "REDACTED_ZONE",
+   "node25": "REDACTED_ZONE",
+   "node26": "REDACTED_ZONE",
+   "node27": "REDACTED_ZONE",
+   "node28": "REDACTED_ZONE",
+   "node29": "REDACTED_ZONE",
+   "node30": "REDACTED_ZONE",
+   "node31": "REDACTED_ZONE",
+   "node32": "REDACTED_ZONE",
+   "node33": "REDACTED_ZONE"
+  },
+  "source": {
+   "file": "reg/fleet_c105_v1.txt",
+   "sha256": "REDACTED_SHA256"
+  }
+ },
+ "box_base": "REDACTED_PATH/c105",
+ "halt": {
+  "price": 2.329,
+  "margin_usd": 50,
+  "worst_usd": 4367.0,
+  "spent_usd": 2485.37,
+  "[internal cost accounting omitted]": "[internal cost accounting omitted]",
+  "live_threshold_usd": 13200.0,
+  "time_halt_h": 100,
+  "fail_safe": {
+   "box_age_s": 3600,
+   "tokens_warn_s": 8100,
+   "tokens_age_s": 16200,
+   "tokens_launch_s": 1800
+  },
+  "written_utc": "2026-11-28T23:32:41Z",
+  "[internal cost accounting omitted]": "[internal cost accounting omitted]",
+  "source": {
+   "file": "reg/halt_values_c105_v2.json",
+   "sha256": "REDACTED_SHA256"
+  }
+ },
+ "launch_order": "increasing chunk / N_k as exact fractions, ties bulk-only, L, R (REG_q105 Sec. 6); each line carries its kind's full target list; the fleet queue deals it in that order with the hold-back of Sec. 6 (c105_q/look_c105_v2.py, c105_q/assign_c105.py frames mode); the bulk order is the dealing ledger's (queue/assigned.txt; REDACTED_NAME's rule (b))",
+ "main_programs": {
+  "c105_q/make_c105_jobs.py": "REDACTED_SHA256",
+  "c105_q/assign_c105.py": "REDACTED_SHA256",
+  "c105_q/look_c105_v2.py": "REDACTED_SHA256",
+  "c105_q/merge_c105.py": "REDACTED_SHA256",
+  "c105_q/an_cert_c105_v2.py": "REDACTED_SHA256"
+ },
+ "analysis": {
+  "program": "c105_q/an_cert_c105_v2.py",
+  "sha256": "REDACTED_SHA256",
+  "usage": "an_cert_c105_v2.py FINAL.json RESDIR --queue QUEUE_DIR --sums SUMS --kit-log DECISIONS.log --go-halt GOHALT_LOG"
+ },
+ "generator": {
+  "file": "REDACTED_PATH/cert105/kit/gen_c105_final_v6.py",
+  "sha256": "REDACTED_SHA256"
+ },
+ "box_files": {
+  "BUILD_libskew_selinv_k10.txt": [
+   "REDACTED_PATH/cert105/code_c105/BUILD_libskew_selinv_k10.txt",
+   "REDACTED_PATH/c105/BUILD_libskew_selinv_k10.txt"
+  ],
+  "PMP_WRAPPED_RADIUS_FIX.diff": [
+   "REDACTED_PATH/cert105/code_c105/PMP_WRAPPED_RADIUS_FIX.diff",
+   "REDACTED_PATH/c105/PMP_WRAPPED_RADIUS_FIX.diff"
+  ],
+  "b1stats.py": [
+   "REDACTED_PATH/cert105/code_c105/b1stats.py",
+   "REDACTED_PATH/c105/b1stats.py"
+  ],
+  "build_pmp.sh": [
+   "REDACTED_PATH/cert105/code_c105/build_pmp.sh",
+   "REDACTED_PATH/c105/build_pmp.sh"
+  ],
+  "c105_q/assign_c105.py": [
+   "REDACTED_PATH/cert105/code_c105/c105_q/assign_c105.py",
+   "REDACTED_PATH/c105/c105_q/assign_c105.py"
+  ],
+  "c105_q/box_gates_c105.py": [
+   "REDACTED_PATH/cert105/code_c105/c105_q/box_gates_c105.py",
+   "REDACTED_PATH/c105/c105_q/box_gates_c105.py"
+  ],
+  "c105_q/c105_launch.sh": [
+   "REDACTED_PATH/cert105/code_c105/c105_q/c105_launch.sh",
+   "REDACTED_PATH/c105/c105_q/c105_launch.sh"
+  ],
+  "c105_q/check_gates_v2.py": [
+   "REDACTED_PATH/cert105/code_c105/c105_q/check_gates_v2.py",
+   "REDACTED_PATH/c105/c105_q/check_gates_v2.py"
+  ],
+  "c105_q/make_c105_jobs.py": [
+   "REDACTED_PATH/cert105/code_c105/c105_q/make_c105_jobs.py",
+   "REDACTED_PATH/c105/c105_q/make_c105_jobs.py"
+  ],
+  "c105_q/ots_check_c105.py": [
+   "REDACTED_PATH/cert105/code_c105/c105_q/ots_check_c105.py",
+   "REDACTED_PATH/c105/c105_q/ots_check_c105.py"
+  ],
+  "c105_q/sched_c105.py": [
+   "REDACTED_PATH/cert105/code_c105/c105_q/sched_c105.py",
+   "REDACTED_PATH/c105/c105_q/sched_c105.py"
+  ],
+  "c105_q/sync_to_box_c105.sh": [
+   "REDACTED_PATH/cert105/code_c105/c105_q/sync_to_box_c105.sh",
+   "REDACTED_PATH/c105/c105_q/sync_to_box_c105.sh"
+  ],
+  "c105_q/verify_box_c105.py": [
+   "REDACTED_PATH/cert105/code_c105/c105_q/verify_box_c105.py",
+   "REDACTED_PATH/c105/c105_q/verify_box_c105.py"
+  ],
+  "ccwin.py": [
+   "REDACTED_PATH/cert105/code_c105/ccwin.py",
+   "REDACTED_PATH/c105/ccwin.py"
+  ],
+  "ccwin_pw.py": [
+   "REDACTED_PATH/cert105/code_c105/ccwin_pw.py",
+   "REDACTED_PATH/c105/ccwin_pw.py"
+  ],
+  "ccwin_pw_r.py": [
+   "REDACTED_PATH/cert105/code_c105/ccwin_pw_r.py",
+   "REDACTED_PATH/c105/ccwin_pw_r.py"
+  ],
+  "cert_driver.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_driver.py",
+   "REDACTED_PATH/c105/cert_driver.py"
+  ],
+  "cert_q/an_cert_q.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/an_cert_q.py",
+   "REDACTED_PATH/c105/cert_q/an_cert_q.py"
+  ],
+  "cert_q/box_launch_q.sh": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/box_launch_q.sh",
+   "REDACTED_PATH/c105/cert_q/box_launch_q.sh"
+  ],
+  "cert_q/check_v1final_q.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/check_v1final_q.py",
+   "REDACTED_PATH/c105/cert_q/check_v1final_q.py"
+  ],
+  "cert_q/drv_check_q.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/drv_check_q.py",
+   "REDACTED_PATH/c105/cert_q/drv_check_q.py"
+  ],
+  "cert_q/drv_gate_q.sh": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/drv_gate_q.sh",
+   "REDACTED_PATH/c105/cert_q/drv_gate_q.sh"
+  ],
+  "cert_q/fix_partial.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/fix_partial.py",
+   "REDACTED_PATH/c105/cert_q/fix_partial.py"
+  ],
+  "cert_q/futility_q.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/futility_q.py",
+   "REDACTED_PATH/c105/cert_q/futility_q.py"
+  ],
+  "cert_q/make_cert_jobs_q.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/make_cert_jobs_q.py",
+   "REDACTED_PATH/c105/cert_q/make_cert_jobs_q.py"
+  ],
+  "cert_q/merge_q.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/merge_q.py",
+   "REDACTED_PATH/c105/cert_q/merge_q.py"
+  ],
+  "cert_q/ots_check_q.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/ots_check_q.py",
+   "REDACTED_PATH/c105/cert_q/ots_check_q.py"
+  ],
+  "cert_q/replay_q.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/replay_q.py",
+   "REDACTED_PATH/c105/cert_q/replay_q.py"
+  ],
+  "cert_q/sched_q.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/sched_q.py",
+   "REDACTED_PATH/c105/cert_q/sched_q.py"
+  ],
+  "cert_q/scope_q.sh": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/scope_q.sh",
+   "REDACTED_PATH/c105/cert_q/scope_q.sh"
+  ],
+  "cert_q/stall_check_q.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/stall_check_q.py",
+   "REDACTED_PATH/c105/cert_q/stall_check_q.py"
+  ],
+  "cert_q/stall_gate_q.sh": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/stall_gate_q.sh",
+   "REDACTED_PATH/c105/cert_q/stall_gate_q.sh"
+  ],
+  "cert_q/sync_to_box_q.sh": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/sync_to_box_q.sh",
+   "REDACTED_PATH/c105/cert_q/sync_to_box_q.sh"
+  ],
+  "cert_q/v1_final_q.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/v1_final_q.py",
+   "REDACTED_PATH/c105/cert_q/v1_final_q.py"
+  ],
+  "cert_q/v1e_box_q.sh": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/v1e_box_q.sh",
+   "REDACTED_PATH/c105/cert_q/v1e_box_q.sh"
+  ],
+  "cert_q/v1e_gate_q.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/v1e_gate_q.py",
+   "REDACTED_PATH/c105/cert_q/v1e_gate_q.py"
+  ],
+  "cert_q/v1final_box_q.sh": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/v1final_box_q.sh",
+   "REDACTED_PATH/c105/cert_q/v1final_box_q.sh"
+  ],
+  "cert_q/v4_one_q.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/v4_one_q.py",
+   "REDACTED_PATH/c105/cert_q/v4_one_q.py"
+  ],
+  "cert_q/v6_gate_q.sh": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/v6_gate_q.sh",
+   "REDACTED_PATH/c105/cert_q/v6_gate_q.sh"
+  ],
+  "cert_q/verify_box_q.py": [
+   "REDACTED_PATH/cert105/code_c105/cert_q/verify_box_q.py",
+   "REDACTED_PATH/c105/cert_q/verify_box_q.py"
+  ],
+  "cfast.py": [
+   "REDACTED_PATH/cert105/code_c105/cfast.py",
+   "REDACTED_PATH/c105/cfast.py"
+  ],
+  "coreh_guard_v2.py": [
+   "REDACTED_PATH/cert105/code_c105/coreh_guard_v2.py",
+   "REDACTED_PATH/c105/coreh_guard_v2.py"
+  ],
+  "dual_rect.py": [
+   "REDACTED_PATH/cert105/code_c105/dual_rect.py",
+   "REDACTED_PATH/c105/dual_rect.py"
+  ],
+  "fastbuild.py": [
+   "REDACTED_PATH/cert105/code_c105/fastbuild.py",
+   "REDACTED_PATH/c105/fastbuild.py"
+  ],
+  "fullcode.py": [
+   "REDACTED_PATH/cert105/code_c105/fullcode.py",
+   "REDACTED_PATH/c105/fullcode.py"
+  ],
+  "fullcode_pw.py": [
+   "REDACTED_PATH/cert105/code_c105/fullcode_pw.py",
+   "REDACTED_PATH/c105/fullcode_pw.py"
+  ],
+  "fullcode_pw_r.py": [
+   "REDACTED_PATH/cert105/code_c105/fullcode_pw_r.py",
+   "REDACTED_PATH/c105/fullcode_pw_r.py"
+  ],
+  "libndkw.so": [
+   "REDACTED_PATH/cert105/code_c105/libndkw.so",
+   "REDACTED_PATH/c105/libndkw.so"
+  ],
+  "libndkw_skew3r.so": [
+   "REDACTED_PATH/cert105/code_c105/libndkw_skew3r.so",
+   "REDACTED_PATH/c105/libndkw_skew3r.so"
+  ],
+  "libpmp.so": [
+   "REDACTED_PATH/cert105/code_c105/libpmp.so",
+   "REDACTED_PATH/c105/libpmp.so"
+  ],
+  "libskew_selinv_k10.so": [
+   "REDACTED_PATH/cert105/code_c105/libskew_selinv_k10.so",
+   "REDACTED_PATH/c105/libskew_selinv_k10.so"
+  ],
+  "nd_kw.py": [
+   "REDACTED_PATH/cert105/code_c105/nd_kw.py",
+   "REDACTED_PATH/c105/nd_kw.py"
+  ],
+  "nd_kw_c.py": [
+   "REDACTED_PATH/cert105/code_c105/nd_kw_c.py",
+   "REDACTED_PATH/c105/nd_kw_c.py"
+  ],
+  "nd_kw_cskew3r.py": [
+   "REDACTED_PATH/cert105/code_c105/nd_kw_cskew3r.py",
+   "REDACTED_PATH/c105/nd_kw_cskew3r.py"
+  ],
+  "nd_kw_fast.py": [
+   "REDACTED_PATH/cert105/code_c105/nd_kw_fast.py",
+   "REDACTED_PATH/c105/nd_kw_fast.py"
+  ],
+  "nd_kw_skew.py": [
+   "REDACTED_PATH/cert105/code_c105/nd_kw_skew.py",
+   "REDACTED_PATH/c105/nd_kw_skew.py"
+  ],
+  "nd_kw_skew_selinv.py": [
+   "REDACTED_PATH/cert105/code_c105/nd_kw_skew_selinv.py",
+   "REDACTED_PATH/c105/nd_kw_skew_selinv.py"
+  ],
+  "ndkw.c": [
+   "REDACTED_PATH/cert105/code_c105/ndkw.c",
+   "REDACTED_PATH/c105/ndkw.c"
+  ],
+  "ndkw_skew3r.c": [
+   "REDACTED_PATH/cert105/code_c105/ndkw_skew3r.c",
+   "REDACTED_PATH/c105/ndkw_skew3r.c"
+  ],
+  "platform_record.py": [
+   "REDACTED_PATH/cert105/code_c105/platform_record.py",
+   "REDACTED_PATH/c105/platform_record.py"
+  ],
+  "platform_record_r2.py": [
+   "REDACTED_PATH/cert105/code_c105/platform_record_r2.py",
+   "REDACTED_PATH/c105/platform_record_r2.py"
+  ],
+  "pmp.cc": [
+   "REDACTED_PATH/cert105/code_c105/pmp.cc",
+   "REDACTED_PATH/c105/pmp.cc"
+  ],
+  "pmp.py": [
+   "REDACTED_PATH/cert105/code_c105/pmp.py",
+   "REDACTED_PATH/c105/pmp.py"
+  ],
+  "pmp_BUILD.txt": [
+   "REDACTED_PATH/cert105/code_c105/pmp_BUILD.txt",
+   "REDACTED_PATH/c105/pmp_BUILD.txt"
+  ],
+  "post3.py": [
+   "REDACTED_PATH/cert105/code_c105/post3.py",
+   "REDACTED_PATH/c105/post3.py"
+  ],
+  "post3c.py": [
+   "REDACTED_PATH/cert105/code_c105/post3c.py",
+   "REDACTED_PATH/c105/post3c.py"
+  ],
+  "post3r.py": [
+   "REDACTED_PATH/cert105/code_c105/post3r.py",
+   "REDACTED_PATH/c105/post3r.py"
+  ],
+  "post3r2.py": [
+   "REDACTED_PATH/cert105/code_c105/post3r2.py",
+   "REDACTED_PATH/c105/post3r2.py"
+  ],
+  "post3rc.py": [
+   "REDACTED_PATH/cert105/code_c105/post3rc.py",
+   "REDACTED_PATH/c105/post3rc.py"
+  ],
+  "post_s3.py": [
+   "REDACTED_PATH/cert105/code_c105/post_s3.py",
+   "REDACTED_PATH/c105/post_s3.py"
+  ],
+  "post_window.py": [
+   "REDACTED_PATH/cert105/code_c105/post_window.py",
+   "REDACTED_PATH/c105/post_window.py"
+  ],
+  "r2fast.py": [
+   "REDACTED_PATH/cert105/code_c105/r2fast.py",
+   "REDACTED_PATH/c105/r2fast.py"
+  ],
+  "r2mem.py": [
+   "REDACTED_PATH/cert105/code_c105/r2mem.py",
+   "REDACTED_PATH/c105/r2mem.py"
+  ],
+  "r2thr.py": [
+   "REDACTED_PATH/cert105/code_c105/r2thr.py",
+   "REDACTED_PATH/c105/r2thr.py"
+  ],
+  "rec_main.py": [
+   "REDACTED_PATH/cert105/code_c105/rec_main.py",
+   "REDACTED_PATH/c105/rec_main.py"
+  ],
+  "s1drv/s1drv.py": [
+   "REDACTED_PATH/cert105/code_c105/s1drv/s1drv.py",
+   "REDACTED_PATH/c105/s1drv/s1drv.py"
+  ],
+  "s1drv/s1replay.py": [
+   "REDACTED_PATH/cert105/code_c105/s1drv/s1replay.py",
+   "REDACTED_PATH/c105/s1drv/s1replay.py"
+  ],
+  "s1drv/s3pj.py": [
+   "REDACTED_PATH/cert105/code_c105/s1drv/s3pj.py",
+   "REDACTED_PATH/c105/s1drv/s3pj.py"
+  ],
+  "skew_selinv_k10.c": [
+   "REDACTED_PATH/cert105/code_c105/skew_selinv_k10.c",
+   "REDACTED_PATH/c105/skew_selinv_k10.c"
+  ],
+  "test_c.py": [
+   "REDACTED_PATH/cert105/code_c105/test_c.py",
+   "REDACTED_PATH/c105/test_c.py"
+  ],
+  "test_c_equiv.sh": [
+   "REDACTED_PATH/cert105/code_c105/test_c_equiv.sh",
+   "REDACTED_PATH/c105/test_c_equiv.sh"
+  ],
+  "test_fast_bitwise.py": [
+   "REDACTED_PATH/cert105/code_c105/test_fast_bitwise.py",
+   "REDACTED_PATH/c105/test_fast_bitwise.py"
+  ],
+  "test_fastbuild.py": [
+   "REDACTED_PATH/cert105/code_c105/test_fastbuild.py",
+   "REDACTED_PATH/c105/test_fastbuild.py"
+  ],
+  "test_r_regress.py": [
+   "REDACTED_PATH/cert105/code_c105/test_r_regress.py",
+   "REDACTED_PATH/c105/test_r_regress.py"
+  ],
+  "test_ref.py": [
+   "REDACTED_PATH/cert105/code_c105/test_ref.py",
+   "REDACTED_PATH/c105/test_ref.py"
+  ],
+  "test_v5.py": [
+   "REDACTED_PATH/cert105/code_c105/test_v5.py",
+   "REDACTED_PATH/c105/test_v5.py"
+  ],
+  "test_v5c.py": [
+   "REDACTED_PATH/cert105/code_c105/test_v5c.py",
+   "REDACTED_PATH/c105/test_v5c.py"
+  ],
+  "thr_driver.py": [
+   "REDACTED_PATH/cert105/code_c105/thr_driver.py",
+   "REDACTED_PATH/c105/thr_driver.py"
+  ],
+  "v1_replay.py": [
+   "REDACTED_PATH/cert105/code_c105/v1_replay.py",
+   "REDACTED_PATH/c105/v1_replay.py"
+  ],
+  "v1_replay_r.py": [
+   "REDACTED_PATH/cert105/code_c105/v1_replay_r.py",
+   "REDACTED_PATH/c105/v1_replay_r.py"
+  ],
+  "v1_types_c.py": [
+   "REDACTED_PATH/cert105/code_c105/v1_types_c.py",
+   "REDACTED_PATH/c105/v1_types_c.py"
+  ],
+  "v2_translate.py": [
+   "REDACTED_PATH/cert105/code_c105/v2_translate.py",
+   "REDACTED_PATH/c105/v2_translate.py"
+  ],
+  "v2_translate_r.py": [
+   "REDACTED_PATH/cert105/code_c105/v2_translate_r.py",
+   "REDACTED_PATH/c105/v2_translate_r.py"
+  ],
+  "v6_gauge.py": [
+   "REDACTED_PATH/cert105/code_c105/v6_gauge.py",
+   "REDACTED_PATH/c105/v6_gauge.py"
+  ],
+  "v6_gauge_r.py": [
+   "REDACTED_PATH/cert105/code_c105/v6_gauge_r.py",
+   "REDACTED_PATH/c105/v6_gauge_r.py"
+  ],
+  "vrun_c.py": [
+   "REDACTED_PATH/cert105/code_c105/vrun_c.py",
+   "REDACTED_PATH/c105/vrun_c.py"
+  ],
+  "vrun_r2.py": [
+   "REDACTED_PATH/cert105/code_c105/vrun_r2.py",
+   "REDACTED_PATH/c105/vrun_r2.py"
+  ],
+  "wdcore.py": [
+   "REDACTED_PATH/cert105/code_c105/wdcore.py",
+   "REDACTED_PATH/c105/wdcore.py"
+  ],
+  "wdcore_r.py": [
+   "REDACTED_PATH/cert105/code_c105/wdcore_r.py",
+   "REDACTED_PATH/c105/wdcore_r.py"
+  ],
+  "win_tm.py": [
+   "REDACTED_PATH/cert105/code_c105/win_tm.py",
+   "REDACTED_PATH/c105/win_tm.py"
+  ]
+ },
+ "sha256": {
+  "BUILD_libskew_selinv_k10.txt": "REDACTED_SHA256",
+  "PMP_WRAPPED_RADIUS_FIX.diff": "REDACTED_SHA256",
+  "b1stats.py": "REDACTED_SHA256",
+  "build_pmp.sh": "REDACTED_SHA256",
+  "ccwin.py": "REDACTED_SHA256",
+  "ccwin_pw.py": "REDACTED_SHA256",
+  "ccwin_pw_r.py": "REDACTED_SHA256",
+  "cert_driver.py": "REDACTED_SHA256",
+  "cert_q/an_cert_q.py": "567c34bb3619c2ee39ba3de62d4c6c0e93be2a721742d4b34a18525eb4563646",
+  "cert_q/box_launch_q.sh": "REDACTED_SHA256",
+  "cert_q/check_v1final_q.py": "3a0ab7dc03709f93ac85d875871d28e6b264b8ce9f86e2de675af5b68f4e4d3b",
+  "cert_q/drv_check_q.py": "REDACTED_SHA256",
+  "cert_q/drv_gate_q.sh": "REDACTED_SHA256",
+  "cert_q/fix_partial.py": "b50557be64b129c85508300e39fe8970e580bacef1d07dbe4e0bb6c849018a17",
+  "cert_q/futility_q.py": "d775904dbe3b3a2356ccc3bd66ef8e96d0f49cb44df04c7eb941b2e02f4d71bf",
+  "cert_q/make_cert_jobs_q.py": "REDACTED_SHA256",
+  "cert_q/merge_q.py": "236168f5bc325fd4f83f8b17f06f90fff2a8d70a93c3033d0dd83852e982fc69",
+  "cert_q/ots_check_q.py": "REDACTED_SHA256",
+  "cert_q/replay_q.py": "dfbbe5d50c590fb836015c69b480a3c4e2e3f11f7bcfe889d441455d3d5a7a91",
+  "cert_q/sched_q.py": "REDACTED_SHA256",
+  "cert_q/scope_q.sh": "REDACTED_SHA256",
+  "cert_q/stall_check_q.py": "REDACTED_SHA256",
+  "cert_q/stall_gate_q.sh": "REDACTED_SHA256",
+  "cert_q/sync_to_box_q.sh": "REDACTED_SHA256",
+  "cert_q/v1_final_q.py": "ef64fe013ee8bc12ce2b5025de700b533bfc57fe03f13dd36d7b0172840ccbc2",
+  "cert_q/v1e_box_q.sh": "REDACTED_SHA256",
+  "cert_q/v1e_gate_q.py": "947f5105d6239b63cbd51aa405f8f03d90aecc9788190fca4d53f9fbc10d26a5",
+  "cert_q/v1final_box_q.sh": "REDACTED_SHA256",
+  "cert_q/v4_one_q.py": "REDACTED_SHA256",
+  "cert_q/v6_gate_q.sh": "REDACTED_SHA256",
+  "cert_q/verify_box_q.py": "REDACTED_SHA256",
+  "cfast.py": "REDACTED_SHA256",
+  "dual_rect.py": "2a4a6bda36c5cb43b882a55ae27ad3a2cfdc01860fa1de20905667c8f62838e8",
+  "fastbuild.py": "REDACTED_SHA256",
+  "fullcode.py": "REDACTED_SHA256",
+  "fullcode_pw.py": "REDACTED_SHA256",
+  "fullcode_pw_r.py": "REDACTED_SHA256",
+  "libndkw.so": "REDACTED_SHA256",
+  "libndkw_skew3r.so": "216547c3a26ecc9df458c352daa68de309640f57d5f143239e289f892c11a2b0",
+  "libpmp.so": "REDACTED_SHA256",
+  "libskew_selinv_k10.so": "86ced69a9244de4e9d32c1a291f34b2a54aab669455737e7cb0966073db224ce",
+  "nd_kw.py": "04c8b20836805880c423b0bdd0f2cfa04395b886c10df8077d31f38c17e5b5b3",
+  "nd_kw_c.py": "REDACTED_SHA256",
+  "nd_kw_cskew3r.py": "REDACTED_SHA256",
+  "nd_kw_fast.py": "REDACTED_SHA256",
+  "nd_kw_skew.py": "REDACTED_SHA256",
+  "nd_kw_skew_selinv.py": "REDACTED_SHA256",
+  "ndkw.c": "REDACTED_SHA256",
+  "ndkw_skew3r.c": "REDACTED_SHA256",
+  "platform_record.py": "3610e0fb3b2a67705d10b7b829b05b31822547db9a437581b98c7e55360389bc",
+  "platform_record_r2.py": "REDACTED_SHA256",
+  "pmp.cc": "REDACTED_SHA256",
+  "pmp.py": "REDACTED_SHA256",
+  "pmp_BUILD.txt": "REDACTED_SHA256",
+  "post3.py": "REDACTED_SHA256",
+  "post3c.py": "REDACTED_SHA256",
+  "post3r.py": "REDACTED_SHA256",
+  "post3r2.py": "REDACTED_SHA256",
+  "post3rc.py": "REDACTED_SHA256",
+  "post_s3.py": "REDACTED_SHA256",
+  "post_window.py": "0b3416ba533c43d8856def34ede3478c078afe8fe9a9dd235159e3d9710a1db9",
+  "r2fast.py": "REDACTED_SHA256",
+  "r2mem.py": "REDACTED_SHA256",
+  "r2thr.py": "REDACTED_SHA256",
+  "rec_main.py": "REDACTED_SHA256",
+  "skew_selinv_k10.c": "REDACTED_SHA256",
+  "test_c.py": "REDACTED_SHA256",
+  "test_c_equiv.sh": "REDACTED_SHA256",
+  "test_fast_bitwise.py": "REDACTED_SHA256",
+  "test_fastbuild.py": "REDACTED_SHA256",
+  "test_r_regress.py": "2bab514e87daf0cd592639bd503429f5a841b25f077ac27af3d81e4b93aff810",
+  "test_ref.py": "REDACTED_SHA256",
+  "test_v5.py": "1c4190a6110d147fd9d2589e1a6bafe26dc0807f4fdc8527e01cfa27a6064ae4",
+  "test_v5c.py": "5fabe0e99cb94359ad7d4322a9e9449bf9c015d108a66e01aed423a9fc006501",
+  "thr_driver.py": "REDACTED_SHA256",
+  "v1_replay.py": "7e68c6593c5c7265db9dbfd46151543486645d0408b4eede5ccace0bde548a67",
+  "v1_replay_r.py": "2add71212c78d93dbbc6b7c1a22e8ec3ecd8a4983849f86de95f473ba69a10be",
+  "v1_types_c.py": "164cd383ddc52d9554eea8f987e2085f76c80c4e0bafbbc30720bfa56f11de7e",
+  "v2_translate.py": "5225a4a49c59c2cdc1274678f10497ca3348e06f04bf492d9c8b4ff708136acf",
+  "v2_translate_r.py": "df6ce998f37a6d4dc773bea0892bddee5d093ef484851ddf208f9cfcf8cf88b6",
+  "v6_gauge.py": "REDACTED_SHA256",
+  "v6_gauge_r.py": "REDACTED_SHA256",
+  "vrun_c.py": "acee38a9d0e3bcbb699f7bc371a625caf88b4ec0505d021cd69e35c98117153e",
+  "vrun_r2.py": "653431adb951272259902d1a9e5157f07c92f96d04eb7cab7724b4a86e0b654e",
+  "wdcore.py": "REDACTED_SHA256",
+  "wdcore_r.py": "REDACTED_SHA256",
+  "win_tm.py": "1c56f98d7d49e6189954777933f7641a88d6c2010f964093d09f883000738c88",
+  "c105_q/assign_c105.py": "REDACTED_SHA256",
+  "c105_q/box_gates_c105.py": "REDACTED_SHA256",
+  "c105_q/c105_launch.sh": "REDACTED_SHA256",
+  "c105_q/check_gates_v2.py": "REDACTED_SHA256",
+  "c105_q/make_c105_jobs.py": "REDACTED_SHA256",
+  "c105_q/ots_check_c105.py": "REDACTED_SHA256",
+  "c105_q/sched_c105.py": "REDACTED_SHA256",
+  "c105_q/sync_to_box_c105.sh": "REDACTED_SHA256",
+  "c105_q/verify_box_c105.py": "REDACTED_SHA256",
+  "coreh_guard_v2.py": "c2217ca1fc212b6a6768124dc58be52dd960666539f37179f2f6de69c201c3b9",
+  "s1drv/s1drv.py": "REDACTED_SHA256",
+  "s1drv/s1replay.py": "REDACTED_SHA256",
+  "s1drv/s3pj.py": "REDACTED_SHA256",
+  "gates/C-LEAN.txt": "REDACTED_SHA256",
+  "gates/C-CPCERT.txt": "b839f99aa12213a85647aa1c934c83566d63ed7ee3c8e4575efcf852ad50adc5",
+  "gates/C-A4QC.txt": "REDACTED_SHA256",
+  "gates/C-PIN.txt": "REDACTED_SHA256",
+  "gates/C-KEQ@650.txt": "REDACTED_SHA256",
+  "gates/C-V1.txt": "REDACTED_SHA256",
+  "gates/C-V2.txt": "REDACTED_SHA256",
+  "gates/C-V5r2.txt": "REDACTED_SHA256",
+  "gates/C-V6.txt": "REDACTED_SHA256",
+  "gates/C-V3.txt": "REDACTED_SHA256",
+  "gates/C-V4.txt": "REDACTED_SHA256",
+  "gates/C-V1F@650.txt": "REDACTED_SHA256",
+  "gates/C-V6@650.txt": "REDACTED_SHA256",
+  "gates/C-PLAT-M4.txt": "REDACTED_SHA256",
+  "gates/C-CAN-M4.txt": "REDACTED_SHA256",
+  "gates/C-S1-G1.txt": "REDACTED_SHA256",
+  "gates/C-S1-G2.txt": "REDACTED_SHA256",
+  "gates/C-S1-G3.txt": "REDACTED_SHA256",
+  "gates/C-S1-B1.txt": "REDACTED_SHA256",
+  "gates/C-S1-B2@bulk.txt": "a90a45514810db98336c643bc921f5def74a48f2a67d27b58db16032cf497d69",
+  "gates/C-S1-B2@L.txt": "9004efbb51a4f32eb74f3555886d6c7e03331ee4e8bc88bb22f9554df04d853a",
+  "gates/C-S1-B2@R.txt": "dddd2b840bb6d7ff4c12113a62306761d96a8aa5ad93631847b1256d2ed4d4b5",
+  "gates/C-S1-K2.txt": "2500d677c6fef42dc86d24a7f297685367adb744205dcbff4cf5ab6ee52900fc",
+  "gates/C-G1.txt": "9b1f5635864e5f5a4f35b6978d94ecde60ac5ec9180c21e22e0c8d5a3129d51a",
+  "gates/C-G2.txt": "6073e597404ad4a81dd96f73c6e1d4f8a32ee0197dd799a9b7f2b6a50231a183",
+  "gates/C-G3.txt": "23be20318c1f35cdecced939009649e684532162bd509674dafc4a8c09ab9520",
+  "gates/C-G8.txt": "REDACTED_SHA256",
+  "gates/C-KITTEST.txt": "REDACTED_SHA256",
+  "gates/C-LOOKTEST.txt": "REDACTED_SHA256",
+  "gates/C-SEED.txt": "REDACTED_SHA256",
+  "gates/C-REPLAY-K8.txt": "REDACTED_SHA256",
+  "gates/C-FREEZE.txt": "REDACTED_SHA256"
+ },
+ "reg_manifest": {
+  "file": "reg/SHA256SUMS_REG_q105_v1.txt",
+  "sha256": "REDACTED_SHA256",
+  "ots": "reg/SHA256SUMS_REG_q105_v1.txt.ots",
+  "reg_text": "REDACTED_PATH/M/REDACTED_LABEL/reg_fill3/REG_q105_v1.md"
+ },
+ "kit_manifest": {
+  "file": "reg/SHA256SUMS_c105_kit_v3.txt",
+  "sha256": "REDACTED_SHA256",
+  "ots": "reg/SHA256SUMS_c105_kit_v3.txt.ots"
+ },
+ "[internal cost accounting omitted]": "[internal cost accounting omitted]"
+}

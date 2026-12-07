@@ -1,0 +1,13 @@
+# The name pattern of the listed theorems, on the last component s of a theorem's name: s starts with one of the
+# prefix entries or contains one of the contains entries. As one regular expression on s:
+# ^(theoremA|theoremB|threshold|certified|cert_confidence|pMLPlanar_tendsto|pMLPlanar_exp_decay|pML3_|d1B)|_certified
+prefix theoremA
+prefix theoremB
+prefix threshold
+prefix certified
+prefix cert_confidence
+prefix pMLPlanar_tendsto
+prefix pMLPlanar_exp_decay
+prefix pML3_
+prefix d1B
+contains _certified

@@ -1,0 +1,44 @@
+#!/bin/bash
+# test_vsuite_c105.sh (REDACTED_NAME desk, written by successor REDACTED_NAME): the dry round-trip test of kit/vsuite_c105.sh (R1) on the
+# host00: a fake snapshot (kit/stub_vrun_r2_c105.py as its vrun_r2.py, and its SHA256SUMS) and the runner's real job set,
+# scopes, guards, command files and kit/v1_battery_c105.sh; then kit/verdict_c105_v2.py C-V1, C-V2, C-V5r2 and C-V6 on its
+# output. No engine runs and no box. Checks:
+#   T1 "all" exits 0: SNAPSHOT.txt in the one-line form; 22 single-type .txt jobs, each with .cmd and .guard; 32 side .out
+#   T2 the four verdicts PASS
+#   T3 a second fake snapshot whose stub reports one V6-side mismatch: C-V6 FAIL, C-V1 PASS
+#   T4 a job into an OUTDIR of another snapshot is refused (exit 5); a job name not in the list is refused (exit 2)
+# usage: kit/test_vsuite_c105.sh OUT_DIR   (OUT_DIR must not exist; the only folder written)
+set -u
+T=${1:?outdir}
+KD=$(cd "$(dirname "$0")" && pwd -P)
+[ -e "$T" ] && { echo "$T exists"; exit 5; }
+case "$T" in REDACTED_PATH/cert105/?*) ;; *) echo "OUT_DIR must be under REDACTED_NAME/cert105"; exit 5 ;; esac
+PY=REDACTED_PATH/venv/bin/python
+fails=0
+check() { if eval "$2"; then echo "PASS $1"; else echo "FAIL $1"; fails=$((fails + 1)); fi; }
+mksnap() {  # mksnap DIR [FAIL_SCRIPT]
+  mkdir -p "$1" || exit 3
+  cp "$KD/stub_vrun_r2_c105.py" "$1/vrun_r2.py"
+  [ -n "${2:-}" ] && echo "$2" > "$1/STUB_FAIL"
+  (cd "$1" && sha256sum vrun_r2.py > SHA256SUMS)
+}
+verd() { $PY -I -B "$KD/verdict_c105_v2.py" "$1" "$2" "$3" "$3/side" "$4/SHA256SUMS" > /dev/null 2>&1; echo $?; }
+mksnap $T/snap
+bash "$KD/vsuite_c105.sh" $T/snap $T/vs all > $T/vs_all.out 2>&1; rc=$?
+SNAPP=$(cd $T/snap && pwd -P)
+check "T1 all exits 0; SNAPSHOT.txt one-line form; 22 jobs with .cmd/.guard; 32 side outputs" "[ $rc = 0 ] && [ \"\$(cat $T/vs/SNAPSHOT.txt)\" = \"snapshot sha256=\$(sha256sum < $T/snap/SHA256SUMS | cut -d' ' -f1)\" ] && [ \$(ls $T/vs/*.txt | command grep -v SNAPSHOT | wc -l) = 22 ] && [ \$(ls $T/vs/*.txt.cmd | wc -l) = 22 ] && [ \$(ls $T/vs/*.txt.guard | wc -l) = 22 ] && [ \$(ls $T/vs/side/*.out | wc -l) = 32 ]"
+check "T1 every single-type .cmd names the snapshot's physical path followed by /" "[ \$(command grep -l \"$SNAPP/\" $T/vs/*.txt.cmd | wc -l) = 22 ]"
+for g in C-V1 C-V2 C-V5r2 C-V6; do
+  r=$(verd $g $T/g_ok $T/vs $T/snap)
+  check "T2 $g PASS on the runner's output ($(head -1 $T/g_ok/$g.txt 2>/dev/null | cut -c1-90))" "[ $r = 0 ]"
+done
+mksnap $T/snap_bad v6_gauge_side.py
+bash "$KD/vsuite_c105.sh" $T/snap_bad $T/vs_bad all > $T/vs_bad.out 2>&1
+r1=$(verd C-V6 $T/g_bad $T/vs_bad $T/snap_bad); r2=$(verd C-V1 $T/g_bad $T/vs_bad $T/snap_bad)
+check "T3 a planted V6-side mismatch: C-V6 FAIL, C-V1 PASS" "[ $r1 = 3 ] && [ $r2 = 0 ]"
+bash "$KD/vsuite_c105.sh" $T/snap_bad $T/vs V2_L8 > $T/t4a.out 2>&1; ra=$?
+bash "$KD/vsuite_c105.sh" $T/snap $T/vs2 V9_L8 > $T/t4b.out 2>&1; rb=$?
+check "T4 another snapshot's OUTDIR refused (exit 3 or 5: V2_L8.txt exists or snapshot differs); an unknown job exit 2" "{ [ $ra = 5 ] || [ $ra = 3 ]; } && [ $rb = 2 ]"
+echo "fails $fails"
+[ $fails = 0 ] && echo "VSUITE C105 DRY TEST PASS" || echo "VSUITE C105 DRY TEST FAIL"
+exit $fails

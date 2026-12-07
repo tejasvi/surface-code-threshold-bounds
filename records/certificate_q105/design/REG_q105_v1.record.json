@@ -1,0 +1,400 @@
+{
+ "template": "REDACTED_PATH/M/REDACTED_LABEL/REG_q105_TEMPLATE_v26.md",
+ "template_sha": "REDACTED_SHA256",
+ "out": "REDACTED_PATH/M/REDACTED_LABEL/reg_fill3/REG_q105_v1.md",
+ "out_sha": "REDACTED_SHA256",
+ "tokens": {
+  "DECIDE_CMD": {
+   "value": "REDACTED_PATH/venv/bin/python -I -B REDACTED_PATH/M/REDACTED_LABEL/cert_rule_q105_v7_decide_v5.py --model REDACTED_PATH/M/REDACTED_LABEL/cert_rule_q105_v7c.py --c2 REDACTED_PATH/cert105/c2_merged REDACTED_PATH/cert105/c2_merged.SHA256SUMS --cost-table REDACTED_PATH/A/REDACTED_NAME_REDACTED_LABEL/m4_cost_table_v2.json --spent REDACTED_PATH/cert105/cost_END_c2_v1.txt --tokens REDACTED_PATH/main_cost/cost_20261128T172559Z_since_2026-11-26T07:02:23Z.txt --boxes 19 --route m4 --a4 adopted --s2lite not --m3c confirmed --lean-record REDACTED_PATH/M/REDACTED_LABEL/T1_RECORD_q105_M3c.txt",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: CMD line"
+  },
+  "DECIDE_OUT": {
+   "value": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt",
+   "source": "argument"
+  },
+  "DECIDE_OUT_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "sha256 of the decision output"
+  },
+  "DECISION_LINE": {
+   "value": "DECISION: L = 650, bulk n = 120000, edge n = 20000, risk 0.0599, worst case $4,367, total $9,537 <= $14,000 (levels M3c)",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: DECISION line"
+  },
+  "DECIDE_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "sha256 of the reader"
+  },
+  "MODEL_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "sha256 of the model (= MODEL_SHA)"
+  },
+  "RULE_MANIFEST_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "sha256 of the rule manifest"
+  },
+  "COST_TABLE": {
+   "value": "REDACTED_PATH/A/REDACTED_NAME_REDACTED_LABEL/m4_cost_table_v2.json",
+   "source": "argument"
+  },
+  "COST_TABLE_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "sha256 (its sha8 = the inputs line's)"
+  },
+  "C2_DESIGN_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "sha256 of the C2 design"
+  },
+  "L": {
+   "value": "650",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: DECISION line"
+  },
+  "R": {
+   "value": "974",
+   "source": "computed 1.5L - 1 (= the M3c line's R)"
+  },
+  "MBAND": {
+   "value": "975",
+   "source": "computed R + 1"
+  },
+  "D_MIN": {
+   "value": "26,651",
+   "source": "computed 41L + 1"
+  },
+  "RISK": {
+   "value": "0.0599",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: DECISION line"
+  },
+  "LEVEL_SET": {
+   "value": "M3c",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: DECISION line"
+  },
+  "WORST_BOXH": {
+   "value": "1,719.4",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: M3c line"
+  },
+  "WALL_H": {
+   "value": "90.5 h",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: M3c line"
+  },
+  "WORST_USD": {
+   "value": "$4,367",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: DECISION line"
+  },
+  "[internal cost accounting omitted]": {
+   "value": "$1,086",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: M3c line"
+  },
+  "TOTAL_USD": {
+   "value": "$9,537",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: DECISION line"
+  },
+  "SPENT_USD": {
+   "value": "$2,289",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: inputs line"
+  },
+  "[internal cost accounting omitted]": {
+   "value": "$995",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: inputs line"
+  },
+  "LEVER_FACTORS": {
+   "value": "A4 adopted, S2-lite not (x0.9800)",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: inputs line"
+  },
+  "D5_FRAMES_LINE": {
+   "value": "D5 frames: F_L model 0.009058, measured none -> 0.009058; F_R model 0.009047, measured none -> 0.009047; A1'-edge absent (no verdict file)",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: D5 frames line"
+  },
+  "A1E_STATUS": {
+   "value": "A1'-edge absent (no verdict file)",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: D5 frames line"
+  },
+  "N_BULK": {
+   "value": "120000",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: M3c line"
+  },
+  "NMAX_BULK": {
+   "value": "150,080",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: M3c line"
+  },
+  "LOOKS_BULK": {
+   "value": "75,040 / 112,560 / 150,080",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: M3c line"
+  },
+  "C_BULK": {
+   "value": "1,7,15",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: M3c line"
+  },
+  "UNION_BULK": {
+   "value": "4.14e-10",
+   "source": "computed sum over active looks of binom.cdf(c_j, n_j, eps*)"
+  },
+  "N_EDGE": {
+   "value": "20000",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: M3c line"
+  },
+  "NMAX_EDGE": {
+   "value": "25,120",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: M3c line"
+  },
+  "LOOKS_EDGE": {
+   "value": "12,560 / 18,840 / 25,120",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: M3c line"
+  },
+  "C_EDGE": {
+   "value": "0,4,9",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/decide_q105_r1_out.txt: M3c line"
+  },
+  "UNION_EDGE": {
+   "value": "8.62e-10",
+   "source": "computed sum over active looks of binom.cdf(c_j, n_j, eps*)"
+  },
+  "N_CHUNKS": {
+   "value": "5008",
+   "source": "computed (n_max bulk + 2 n_max edge) / 40"
+  },
+  "MIN_MARGIN": {
+   "value": "1.57e-06",
+   "source": "computed min over active looks of eps* - CP upper(c_j, n_j) at 1 - 1e-9/3"
+  },
+  "M_EDGES_FRAME": {
+   "value": "32,946,875",
+   "source": "computed 78L^2 - 12.5L"
+  },
+  "M_EDGES": {
+   "value": "30,412,200",
+   "source": "computed 72L^2 - 12L"
+  },
+  "Q_EXCESS": {
+   "value": "9.33e-17",
+   "source": "computed exactly on the 2^-53 grid"
+  },
+  "ROUND_SHIFT": {
+   "value": "3.07e-09",
+   "source": "computed M_EDGES_FRAME x Q_EXCESS"
+  },
+  "T1_AUDIT": {
+   "value": "REDACTED_PATH/release/Q105M3C_AUDIT_3d73a8c_REDACTED_SHA.md",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/T1_RECORD_q105_M3c.txt"
+  },
+  "T1_AUDIT_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "sha256 of the audit (checked)"
+  },
+  "T1_VERDICT_LINE": {
+   "value": "8",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/T1_RECORD_q105_M3c.txt"
+  },
+  "T1_AUDIT_TIME": {
+   "value": "2026-11-26T10:36:18Z",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/T1_RECORD_q105_M3c.txt"
+  },
+  "T1_RECORD_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "sha256 of the T1 record"
+  },
+  "T1_SCRIPT_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "sha256 of the script"
+  },
+  "LEAN_STATUS": {
+   "value": "M3c: REDACTED_LABEL's audit CONFIRMED (T1_RECORD_q105_M3c.txt, REDACTED_SHA)",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/T1_RECORD_q105_M3c.txt"
+  },
+  "LEAN_AUDIT": {
+   "value": "Q105M3C_AUDIT_3d73a8c_REDACTED_SHA.md (sha256 REDACTED_SHA), CONFIRMED",
+   "source": "REDACTED_PATH/release/Q105M3C_AUDIT_3d73a8c_REDACTED_SHA.md"
+  },
+  "LEAN_REPLAY": {
+   "value": "host15: builds 122/122, leanchecker 122/122",
+   "source": "REDACTED_PATH/release/Q105M3C_AUDIT_3d73a8c_REDACTED_SHA.md: replay lines"
+  },
+  "BOUND_TEXT": {
+   "value": "P_ML,q(fail; W, H) <= 59 n_x e^{-0.1 (n_y - 40)} + 1.34e5 n_x e^{-0.015 (n_y - 40)}",
+   "source": "REDACTED_PATH/release/Q105M3C_AUDIT_3d73a8c_REDACTED_SHA.md: its statement of the M3c bound"
+  },
+  "LEAN_COMMIT": {
+   "value": "3d73a8cb79bb1823bac0aa04af47488920781652",
+   "source": "REDACTED_PATH/st2/q105/gate_lean_q105_v2.py: COMMIT"
+  },
+  "LEAN_THEOREM_B": {
+   "value": "theoremB_q105_M3c",
+   "source": "REDACTED_PATH/st2/q105/gate_lean_q105_v2.py: TB"
+  },
+  "LEAN_THEOREM_T": {
+   "value": "threshold_q105_M3c",
+   "source": "REDACTED_PATH/st2/q105/gate_lean_q105_v2.py: TT"
+  },
+  "PIN_TREE": {
+   "value": "REDACTED_SHA256",
+   "source": "sha256 of tree_k10pin.SHA256SUMS"
+  },
+  "PIN_FREEZE": {
+   "value": "REDACTED_SHA256",
+   "source": "sha256 of tree_k10pin.FREEZE.txt"
+  },
+  "PIN_BUILD": {
+   "value": "REDACTED_SHA256",
+   "source": "sha256 of tree_k10pin/BUILD_libskew_selinv_k10.txt"
+  },
+  "WDCORE8": {
+   "value": "REDACTED_SHA",
+   "source": "REDACTED_PATH/cert105/code_c105/SHA256SUMS: wdcore.py"
+  },
+  "CCWIN8": {
+   "value": "REDACTED_SHA",
+   "source": "REDACTED_PATH/cert105/code_c105/SHA256SUMS: ccwin.py"
+  },
+  "FULLCODE8": {
+   "value": "REDACTED_SHA",
+   "source": "REDACTED_PATH/cert105/code_c105/SHA256SUMS: fullcode.py"
+  },
+  "DRIVER_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "REDACTED_PATH/cert105/kit_manifest_c105/SHA256SUMS_c105_kit_v3.txt: REDACTED_PATH/cert105/s1drv/s1drv.py"
+  },
+  "REPLAY_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "REDACTED_PATH/cert105/kit_manifest_c105/SHA256SUMS_c105_kit_v3.txt: REDACTED_PATH/cert105/s1drv/s1replay.py"
+  },
+  "LOOK_PROG_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "REDACTED_PATH/cert105/kit_manifest_c105/SHA256SUMS_c105_kit_v3.txt: REDACTED_PATH/cert105/kit/c105_q/look_c105_v2.py"
+  },
+  "MERGE_PROG_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "REDACTED_PATH/cert105/kit_manifest_c105/SHA256SUMS_c105_kit_v3.txt: REDACTED_PATH/cert105/kit/c105_q/merge_c105.py"
+  },
+  "AN_PROG_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "REDACTED_PATH/cert105/kit_manifest_c105/SHA256SUMS_c105_kit_v3.txt: REDACTED_PATH/cert105/kit/c105_q/an_cert_c105_v2.py"
+  },
+  "ASSIGN_PROG_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "REDACTED_PATH/cert105/kit_manifest_c105/SHA256SUMS_c105_kit_v3.txt: REDACTED_PATH/cert105/kit/c105_q/assign_c105.py"
+  },
+  "V4_REF": {
+   "value": "REDACTED_NAME_v4fix_v3.py (sha256 REDACTED_SHA)",
+   "source": "REDACTED_PATH/S/REDACTED_NAME_v4fix_v3.py, listed in REDACTED_PATH/cert105/kit_manifest_c105/SHA256SUMS_c105_kit_v3.txt"
+  },
+  "KIT_MANIFEST": {
+   "value": "REDACTED_PATH/cert105/kit_manifest_c105/SHA256SUMS_c105_kit_v3.txt",
+   "source": "argument"
+  },
+  "KIT_MANIFEST_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "sha256 of the kit manifest"
+  },
+  "SEED_BASE": {
+   "value": "2067805039147059007",
+   "source": "REDACTED_PATH/cert105/reg_inputs/SEED_DRAW_c105.json: seed_base"
+  },
+  "SEED_DRAWS": {
+   "value": "1",
+   "source": "REDACTED_PATH/cert105/reg_inputs/SEED_DRAW_c105.json: draws"
+  },
+  "SEED_RECORD": {
+   "value": "REDACTED_PATH/cert105/reg_inputs/SEED_DRAW_c105.json",
+   "source": "argument"
+  },
+  "SEED_RECORD_SHA": {
+   "value": "REDACTED_SHA256",
+   "source": "sha256 of the draw record"
+  },
+  "CAN_V1R": {
+   "value": "ee9768c2",
+   "source": "REDACTED_PATH/A/REDACTED_NAME_REDACTED_LABEL/mg2/pull_machine01/gates/C-CAN-M4.txt: v1r"
+  },
+  "CAN_V1R2": {
+   "value": "94a0e576",
+   "source": "REDACTED_PATH/A/REDACTED_NAME_REDACTED_LABEL/mg2/pull_machine01/gates/C-CAN-M4.txt: v1r2"
+  },
+  "HALT_USD": {
+   "value": "$4,367",
+   "source": "= WORST_USD (no repricing)"
+  },
+  "REPRICE_STATUS": {
+   "value": "not triggered (K2 reprice=no, slots=16; measured against worst-case box-h per sample: L 0.00847 (J 23) against 0.01874; R 0.00823 (J 24) against 0.01872; bulk 0.00441 (J 31) against 0.00779)",
+   "source": "REDACTED_PATH/cert105/gates_c105/C-S1-K2.txt, ['REDACTED_PATH/cert105/gates_c105/C-S1-B2@L.txt', 'REDACTED_PATH/cert105/gates_c105/C-S1-B2@R.txt', 'REDACTED_PATH/cert105/gates_c105/C-S1-B2@bulk.txt']"
+  },
+  "BOXES": {
+   "value": "19",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: BOXES (REDACTED_NAME, 2026-11-28 (C2 END message: node34 never started and is released))"
+  },
+  "D7_MAIN": {
+   "value": "the pre-C2 spend of $18.22 (A2 with its REDACTED_MACHINE_FAMILY runs, G6 and A4 timing; halt_values_c2's spent field), about $75 worst case for the gate session, and about $120 for disks over the run (the M4 fleet's 20 x 300 GB, all-in per the owner's 11-28 order), so about $9,750 against $14,000, with about $4,250 of room",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: D7_MAIN (REDACTED_NAME, 2026-11-28 (D7 PASS message))"
+  },
+  "FS_BOX_AGE": {
+   "value": "3,600 s",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: FS_BOX_AGE (REDACTED_NAME: halt_values_c2.json REDACTED_SHA, box_age 3600 s)"
+  },
+  "FS_TOK_AGE": {
+   "value": "16,200 s (warning at 8,100 s)",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: FS_TOK_AGE (REDACTED_NAME: halt_values_c2.json REDACTED_SHA, tokens age 16200 s, tokens warn 8100 s)"
+  },
+  "STRUCT_REVIEW": {
+   "value": "REDACTED_NAME (independent), REDACTED_NAME/review/STRUCT_REVIEW_q105_v1.md (REDACTED_SHA), of fill #1 REDACTED_NAME/M/REDACTED_LABEL/reg_fill1/REG_q105_v1_r1.md (REDACTED_SHA): PROCEED AFTER FIXES (5 MAJOR, 9 MINOR; the fixes are in this text, the kit and the keeper's tools)",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: STRUCT_REVIEW (REDACTED_NAME, 2026-11-28 (REDACTED_NAME seated the structure reviewer; the verdict line of the record))"
+  },
+  "TOKSINCE_MAX_AGE": {
+   "value": "1,800 s",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: TOKSINCE_MAX_AGE (REDACTED_NAME: halt_values_c2.json REDACTED_SHA, tokens at launch 1800 s)"
+  },
+  "V4_ATTEMPT1": {
+   "value": "v4-c1 ran as qec-REDACTED_NAME-gs105-v4-c1-1795887181.scope on node02 from 2026-11-28T17:46:12Z and wrote no output; it was captured (REDACTED_NAME/cert105/runs_gs105/node02/run_v34stall/v4-c1_capture_20261128T192731Z.txt, REDACTED_SHA: state R, 1 task, 6079 s CPU) and stopped at 2026-11-28T19:27:32Z (box clock), rc 143; the FAIL verdict is kept as REDACTED_NAME/cert105/gates_c105_failed/v4_attempt1/C-V4.txt (REDACTED_SHA). In the same attempt v4-c0 gave \"block-event mismatches 0 of 160 (bad 23); invalid full corrections 0 of 10\" and the side job v4s \"block-event mismatches 0 of 80 (bad 19); invalid full corrections 0 of 5\"",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: V4_ATTEMPT1 (REDACTED_NAME's capture and stop record (PROGRESS_REDACTED_NAME.md, 2026-11-28T19:29:34Z line); attempt 1's run folder)"
+  },
+  "V4_NX": {
+   "value": "networkx 3.7, Python 3.12.13 in the box venv; REDACTED_NAME/cert105/runs_gs105/node27/run_v4fix/V4FIX_ENV.txt (REDACTED_SHA)",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: V4_NX (the kit D run's environment record on node27)"
+  },
+  "V4_RERUN": {
+   "value": "gate kit D (REDACTED_NAME/cert105/gatekit_c105d.tar, REDACTED_SHA) on node27, run folder REDACTED_NAME/cert105/runs_gs105/node27/run_v4fix: REDACTED_NAME/cert105/gates_c105/C-V4.txt (REDACTED_SHA) PASS, samples=20 over the two seeds. v4-c0 and v4s wrote attempt 1's lines unchanged, plus the wrapper's two evidence lines; v4-c1 gave \"block-event mismatches 0 of 160 (bad 24); invalid full corrections 0 of 10\". All three jobs exited 0, and each one's evidence line shows the snapshot REDACTED_SHA (100 files checked) with wdcore REDACTED_SHA, ccwin REDACTED_SHA and fullcode REDACTED_SHA loaded from it by path; modules outside the snapshot: none for v4-c0 and v4-c1, the side variant's s3pj.py for v4s.",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: V4_RERUN (REDACTED_NAME's kit D run on node27; REDACTED_NAME checked the evidence lines (REDACTED_NAME's condition d))"
+  },
+  "V4_REVIEW": {
+   "value": "REDACTED_NAME, REDACTED_NAME/review/REVIEW_REG_q105_REDACTED_NAME_v2.md item 4b (REDACTED_SHA), read wrapper v2 (REDACTED_NAME_v4fix_v2.py, REDACTED_SHA) in full and diffed it against v1: the gate still tests what row 7 registers, with steps a-e before the rerun. v3 is v2 with step a's exit-line fix (REDACTED_NAME/S/REDACTED_NAME_v4fix_v2_to_v3.diff, REDACTED_SHA); REDACTED_NAME's host00 test REDACTED_NAME/S/REDACTED_NAME_runs/v4fix_v3_test_1.out (REDACTED_SHA) replayed the saved instance (total weight 113.565117661) and ran seeds 4104 and 4102 and the side seed 4150 through v3",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: V4_REVIEW (REDACTED_NAME's review v2 item 4b; REDACTED_NAME_v4fix_v3.py's header (v2 plus the exit-line fix))"
+  },
+  "KITTEST_N": {
+   "value": "9",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: KITTEST_N (REDACTED_NAME/cert105/gates_c105/C-KITTEST.txt (REDACTED_SHA) steps=9 ok=9 (REDACTED_NAME); main and REDACTED_NAME set it, 2026-11-28)"
+  },
+  "LOOKTEST_N": {
+   "value": "7",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: LOOKTEST_N (REDACTED_NAME/cert105/kit/looktest_c105_v2.py (REDACTED_SHA) usage: scenarios A-G (REDACTED_NAME, 2026-11-28))"
+  },
+  "ADD_USD_TEXT": {
+   "value": "$18.22 pre-C2, $57.81 for the gate session, metered, and a $120.00 disk reserve",
+   "source": "REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: ADD_DISKS_USD (REDACTED_NAME, 2026-11-28 (D7 PASS message: about $120 for disks over the run)) + REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: ADD_GATES_USD (gate session, box-h from BOXES START to END x $2.329 (an upper bound): REDACTED_NAME REDACTED_NAME/cert105/w3runs/gate_boxh_tally.txt (REDACTED_SHA) 13 boxes 21.187 box-h 49.34 USD + REDACTED_NAME kit F (node28/29/30) 3.638 box-h 8.47 USD (REDACTED_NAME/cert105/STATUS_REDACTED_LABEL.md, the 'Row 12 (C-S1-B1) attempt 4' line)) + REDACTED_PATH/M/REDACTED_LABEL/slots_q105_v2.json: ADD_PRE_C2_USD (REDACTED_NAME: REDACTED_NAME/cert105/reg_inputs/halt_values_c2.json (REDACTED_SHA) spent_usd)"
+  },
+  "C2_MEASURED_USD": {
+   "value": "$2,035.76",
+   "source": "REDACTED_PATH/cert105/cost_END_c2_v1.txt: TOTAL line (= its box-h x price to the cent)"
+  },
+  "C2_PRICED_USD": {
+   "value": "$2,289.34",
+   "source": "computed: the model's CONT 1.10 x C2_MEASURED_USD + VALID $50"
+  },
+  "C2_PAD_USD": {
+   "value": "$253.58",
+   "source": "computed: C2's priced cost - C2_MEASURED_USD"
+  },
+  "SPENT_LIVE_USD": {
+   "value": "$2,485.37",
+   "source": "computed: C2's priced cost + the three slot numbers, exact, rounded once to the cent"
+  },
+  "LIVE_THRESHOLD_USD": {
+   "value": "$13,200.00",
+   "[internal cost accounting omitted]": "[internal cost accounting omitted]"
+  },
+  "LIVE_NET_USD": {
+   "value": "$10,714.63",
+   "source": "computed: LIVE_THRESHOLD_USD - SPENT_LIVE (exact), rounded to the cent"
+  },
+  "MIN_RUN_BOXES": {
+   "value": "17.19",
+   "source": "computed: WORST_BOXH / 100 h (the time halt)"
+  }
+ }
+}

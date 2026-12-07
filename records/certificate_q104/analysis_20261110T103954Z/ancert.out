@@ -1,0 +1,60 @@
+an_cert_c104: design pw_s3_c104_FINAL (pw_s3_c104_FINAL.json), q 0.104, L 472, R 707, Rm 707, mband 708; types bulk L0 L1 L2 R0 R1 R2; chunk 40; alpha_type 1e-09, alpha_look 3.33333e-10; seed_base 3085840375872320007, seed step per type 1000000; results REDACTED_PATH/cert104/c104/analysis_20261110T103954Z/res_c104_all; SUMS REDACTED_PATH/cert104/c104/analysis_20261110T103954Z/res_c104_all.SHA256SUMS
+type bulk: n_max 250,080, eps* 0.000329
+  look 1: n_j 125,040 (3,126 chunks), c_j 7, kmax(n_j, eps*, alpha_look) 7, BinomCDF(c_j; n_j, eps*) 6.423e-11, CP(c_j) 0.0003131487, CP(c_j + 1) 0.0003291938, margin eps* - CP(c_j) 1.59e-05
+  look 2: n_j 187,560 (4,689 chunks), c_j 19, kmax(n_j, eps*, alpha_look) 19, BinomCDF(c_j; n_j, eps*) 1.93e-10, CP(c_j) 0.0003248229, CP(c_j + 1) 0.0003336924, margin eps* - CP(c_j) 4.18e-06
+  look 3: n_j 250,080 (6,252 chunks), c_j 32, kmax(n_j, eps*, alpha_look) 32, BinomCDF(c_j; n_j, eps*) 2.203e-10, CP(c_j) 0.0003263161, CP(c_j + 1) 0.0003324085, margin eps* - CP(c_j) 2.68e-06
+  union sum_j BinomCDF(c_j; n_j, eps*) = 4.776e-10 (<= alpha_type 1e-09: yes)
+type L0: n_max 75,040, eps* 0.000987
+  look 1: n_j 37,520 (938 chunks), c_j 5, kmax(n_j, eps*, alpha_look) 5, BinomCDF(c_j; n_j, eps*) 5.443e-11, CP(c_j) 0.0009312302, CP(c_j + 1) 0.0009882376, margin eps* - CP(c_j) 5.58e-05
+  look 2: n_j 56,280 (1,407 chunks), c_j 15, kmax(n_j, eps*, alpha_look) 15, BinomCDF(c_j; n_j, eps*) 1.137e-10, CP(c_j) 0.0009609478, CP(c_j + 1) 0.0009917835, margin eps* - CP(c_j) 2.61e-05
+  look 3: n_j 75,040 (1,876 chunks), c_j 27, kmax(n_j, eps*, alpha_look) 27, BinomCDF(c_j; n_j, eps*) 2.898e-10, CP(c_j) 0.0009841023, CP(c_j + 1) 0.001004967, margin eps* - CP(c_j) 2.9e-06
+  union sum_j BinomCDF(c_j; n_j, eps*) = 4.58e-10 (<= alpha_type 1e-09: yes)
+type L1: n_max 75,040, eps* 0.000987
+  look 1: n_j 37,520 (938 chunks), c_j 5, kmax(n_j, eps*, alpha_look) 5, BinomCDF(c_j; n_j, eps*) 5.443e-11, CP(c_j) 0.0009312302, CP(c_j + 1) 0.0009882376, margin eps* - CP(c_j) 5.58e-05
+  look 2: n_j 56,280 (1,407 chunks), c_j 15, kmax(n_j, eps*, alpha_look) 15, BinomCDF(c_j; n_j, eps*) 1.137e-10, CP(c_j) 0.0009609478, CP(c_j + 1) 0.0009917835, margin eps* - CP(c_j) 2.61e-05
+  look 3: n_j 75,040 (1,876 chunks), c_j 27, kmax(n_j, eps*, alpha_look) 27, BinomCDF(c_j; n_j, eps*) 2.898e-10, CP(c_j) 0.0009841023, CP(c_j + 1) 0.001004967, margin eps* - CP(c_j) 2.9e-06
+  union sum_j BinomCDF(c_j; n_j, eps*) = 4.58e-10 (<= alpha_type 1e-09: yes)
+type L2: n_max 75,040, eps* 0.000987
+  look 1: n_j 37,520 (938 chunks), c_j 5, kmax(n_j, eps*, alpha_look) 5, BinomCDF(c_j; n_j, eps*) 5.443e-11, CP(c_j) 0.0009312302, CP(c_j + 1) 0.0009882376, margin eps* - CP(c_j) 5.58e-05
+  look 2: n_j 56,280 (1,407 chunks), c_j 15, kmax(n_j, eps*, alpha_look) 15, BinomCDF(c_j; n_j, eps*) 1.137e-10, CP(c_j) 0.0009609478, CP(c_j + 1) 0.0009917835, margin eps* - CP(c_j) 2.61e-05
+  look 3: n_j 75,040 (1,876 chunks), c_j 27, kmax(n_j, eps*, alpha_look) 27, BinomCDF(c_j; n_j, eps*) 2.898e-10, CP(c_j) 0.0009841023, CP(c_j + 1) 0.001004967, margin eps* - CP(c_j) 2.9e-06
+  union sum_j BinomCDF(c_j; n_j, eps*) = 4.58e-10 (<= alpha_type 1e-09: yes)
+type R0: n_max 75,040, eps* 0.000987
+  look 1: n_j 37,520 (938 chunks), c_j 5, kmax(n_j, eps*, alpha_look) 5, BinomCDF(c_j; n_j, eps*) 5.443e-11, CP(c_j) 0.0009312302, CP(c_j + 1) 0.0009882376, margin eps* - CP(c_j) 5.58e-05
+  look 2: n_j 56,280 (1,407 chunks), c_j 15, kmax(n_j, eps*, alpha_look) 15, BinomCDF(c_j; n_j, eps*) 1.137e-10, CP(c_j) 0.0009609478, CP(c_j + 1) 0.0009917835, margin eps* - CP(c_j) 2.61e-05
+  look 3: n_j 75,040 (1,876 chunks), c_j 27, kmax(n_j, eps*, alpha_look) 27, BinomCDF(c_j; n_j, eps*) 2.898e-10, CP(c_j) 0.0009841023, CP(c_j + 1) 0.001004967, margin eps* - CP(c_j) 2.9e-06
+  union sum_j BinomCDF(c_j; n_j, eps*) = 4.58e-10 (<= alpha_type 1e-09: yes)
+type R1: n_max 75,040, eps* 0.000987
+  look 1: n_j 37,520 (938 chunks), c_j 5, kmax(n_j, eps*, alpha_look) 5, BinomCDF(c_j; n_j, eps*) 5.443e-11, CP(c_j) 0.0009312302, CP(c_j + 1) 0.0009882376, margin eps* - CP(c_j) 5.58e-05
+  look 2: n_j 56,280 (1,407 chunks), c_j 15, kmax(n_j, eps*, alpha_look) 15, BinomCDF(c_j; n_j, eps*) 1.137e-10, CP(c_j) 0.0009609478, CP(c_j + 1) 0.0009917835, margin eps* - CP(c_j) 2.61e-05
+  look 3: n_j 75,040 (1,876 chunks), c_j 27, kmax(n_j, eps*, alpha_look) 27, BinomCDF(c_j; n_j, eps*) 2.898e-10, CP(c_j) 0.0009841023, CP(c_j + 1) 0.001004967, margin eps* - CP(c_j) 2.9e-06
+  union sum_j BinomCDF(c_j; n_j, eps*) = 4.58e-10 (<= alpha_type 1e-09: yes)
+type R2: n_max 75,040, eps* 0.000987
+  look 1: n_j 37,520 (938 chunks), c_j 5, kmax(n_j, eps*, alpha_look) 5, BinomCDF(c_j; n_j, eps*) 5.443e-11, CP(c_j) 0.0009312302, CP(c_j + 1) 0.0009882376, margin eps* - CP(c_j) 5.58e-05
+  look 2: n_j 56,280 (1,407 chunks), c_j 15, kmax(n_j, eps*, alpha_look) 15, BinomCDF(c_j; n_j, eps*) 1.137e-10, CP(c_j) 0.0009609478, CP(c_j + 1) 0.0009917835, margin eps* - CP(c_j) 2.61e-05
+  look 3: n_j 75,040 (1,876 chunks), c_j 27, kmax(n_j, eps*, alpha_look) 27, BinomCDF(c_j; n_j, eps*) 2.898e-10, CP(c_j) 0.0009841023, CP(c_j + 1) 0.001004967, margin eps* - CP(c_j) 2.9e-06
+  union sum_j BinomCDF(c_j; n_j, eps*) = 4.58e-10 (<= alpha_type 1e-09: yes)
+type bulk: complete registered-order prefix read: 4689 chunk(s) (187,560 samples)
+  look 1: n_j 125,040, k 11, c_j 7, CP upper bound at 1 - alpha_look 0.0003750997 (eps* 0.000329) -> continue
+  look 2: n_j 187,560, k 14, c_j 19, CP upper bound at 1 - alpha_look 0.0002790411 (eps* 0.000329) -> accept
+VERDICT bulk ACCEPT 2
+type L0: complete registered-order prefix read: 938 chunk(s) (37,520 samples)
+  look 1: n_j 37,520, k 2, c_j 5, CP upper bound at 1 - alpha_look 0.0007421339 (eps* 0.000987) -> accept
+VERDICT L0 ACCEPT 1
+type L1: complete registered-order prefix read: 938 chunk(s) (37,520 samples)
+  look 1: n_j 37,520, k 2, c_j 5, CP upper bound at 1 - alpha_look 0.0007421339 (eps* 0.000987) -> accept
+VERDICT L1 ACCEPT 1
+type L2: complete registered-order prefix read: 938 chunk(s) (37,520 samples)
+  look 1: n_j 37,520, k 5, c_j 5, CP upper bound at 1 - alpha_look 0.0009312302 (eps* 0.000987) -> accept
+VERDICT L2 ACCEPT 1
+type R0: complete registered-order prefix read: 938 chunk(s) (37,520 samples)
+  look 1: n_j 37,520, k 2, c_j 5, CP upper bound at 1 - alpha_look 0.0007421339 (eps* 0.000987) -> accept
+VERDICT R0 ACCEPT 1
+type R1: complete registered-order prefix read: 938 chunk(s) (37,520 samples)
+  look 1: n_j 37,520, k 1, c_j 5, CP upper bound at 1 - alpha_look 0.0006683134 (eps* 0.000987) -> accept
+VERDICT R1 ACCEPT 1
+type R2: complete registered-order prefix read: 938 chunk(s) (37,520 samples)
+  look 1: n_j 37,520, k 0, c_j 5, CP upper bound at 1 - alpha_look 0.0005814375 (eps* 0.000987) -> accept
+VERDICT R2 ACCEPT 1
+kit log REDACTED_PATH/cert104/c104/ops_v3/state/looks/decisions.log: every decision reproduced
+CERTIFICATE ACCEPTED: all 7 types accepted at some look, confidence 1 - 1e-09 per type (intersection-union test)

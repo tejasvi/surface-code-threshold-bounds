@@ -1,0 +1,14 @@
+  rp_R_c00054_s0 c105_R_c00054.jsonl s 0 bad:R0: rc 0, output present
+  rp_L_c00076_s27 c105_L_c00076.jsonl s 27 bad:L2: rc 0, output present
+  rp_bulk_c00820_s32 c105_bulk_c00820.jsonl s 32 bad:bulk: rc 0, output present
+  rp_L_c00137_s39 c105_L_c00137.jsonl s 39 bad:L2: rc 0, output present
+  rp_bulk_c00973_s5 c105_bulk_c00973.jsonl s 5 bad:bulk: rc 0, output present
+  rp_L_c00203_s36 c105_L_c00203.jsonl s 36 bad:L0: rc 0, output present
+  rp_L_c00255_s38 c105_L_c00255.jsonl s 38 bad:L0,L1: rc 0, output present
+  rp_bulk_c01703_s39 c105_bulk_c01703.jsonl s 39 bad:bulk: rc 0, output present
+  rp_R_c00308_s37 c105_R_c00308.jsonl s 37 bad:bulk: rc 0, output present
+  rp_R_c00377_s25 c105_R_c00377.jsonl s 25 bad:R0: rc 0, output present
+  rp_bulk_c00000_s0 c105_bulk_c00000.jsonl s 0 spot:bulk: rc 0, output present
+  rp_L_c00000_s0 c105_L_c00000.jsonl s 0 spot:L: rc 0, output present
+  rp_R_c00000_s0 c105_R_c00000.jsonl s 0 spot:R: rc 0, output present
+REPLAYS PASS replays=13/13 match=13 diff=0 bad=10 spot=3 box=node04 snapshot=REDACTED_SHA list=d55fd0e3

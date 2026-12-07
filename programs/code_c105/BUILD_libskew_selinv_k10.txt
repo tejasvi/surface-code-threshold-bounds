@@ -1,0 +1,17 @@
+# BUILD record for kopt/k10/libskew_selinv_k10.so (REDACTED_NAME A4 part (i'): recursive triangles for the upper products, switch tri, off = k8 bit for bit), written by REDACTED_NAME at 2026-11-26T07:40:17Z (date -u)
+host: Linux REDACTED_KERNEL x86_64; compiler: gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+command (in kopt/k10, run twice in the guarded job A4_k10_build_unit_1, outputs byte-identical): gcc -O3 -march=x86-64-v4 -shared -fPIC -o libskew_selinv_k10.so skew_selinv_k10.c
+flags notes: as k8 (no -g, no -ffast-math, default -ffp-contract; OPT_DE, OPT_RUNS, OPT_MEMSET, OPT_MIRROR8 on); gcc warns -Wstringop-overflow in skew_inverse_sweep's memset, as for k8's source (same line, unchanged code)
+  REDACTED_SHA256  skew_selinv_k10.c
+  86ced69a9244de4e9d32c1a291f34b2a54aab669455737e7cb0966073db224ce  libskew_selinv_k10.so
+  86ced69a9244de4e9d32c1a291f34b2a54aab669455737e7cb0966073db224ce  libskew_selinv_k10_again.so
+  REDACTED_SHA256  nd_kw_skew_selinv.py
+  REDACTED_SHA256  test_k10_unit.py
+  REDACTED_SHA256  time_k10_w2374.py
+  REDACTED_SHA256  time_k10_sweep.py
+  REDACTED_SHA256  time_leaf_w2374.py
+  REDACTED_SHA256  job_k10_build_unit.sh
+  REDACTED_SHA256  job_k10_unit_w1118.sh
+base: REDACTED_NAME kopt/k8 (BUILD_libskew_selinv.txt): skew_selinv.c REDACTED_SHA, libskew_selinv.so 0d053866, nd_kw_skew_selinv.py REDACTED_SHA; k10 adds skew_selinv_set_tri / skew_selinv_get_tri and tri_rec (upper_prod, upper_prod_packed when tri and m >= tri_min); the module adds tri, tri_min, tri_b to set_params / get_params / PINS (import default tri 0)
+unit (A4_k10_build_unit_1.out): q .105 (16, 23), 7 types x 2 samples, 114 windows: tri 0 bitwise = k8 114/114; tri 1 (256, 128) bitwise 114/114 (not logged whether any front there reaches m 256); tri 1 (16, 8) bitwise 0/114, max|dP| 1.61e-11, max|dr| 1.46e-10
+W2374 timing (A4_k10_time_w2374_p1/p2.out): every solve's P sha256 a9cbb3e2b19d155e = k8's (A4_prof_w2374_1.out), tri 0 and tri 1 alike

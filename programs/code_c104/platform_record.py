@@ -1,0 +1,49 @@
+"""Platform record for an S3' registration (PREREG_PW_S3_TEMPLATE_v1 Sec 3): CPU model, Python version and executable
+sha256, versions of numpy/scipy/pymatching, the environment pins, and the sha256 of every shared library mapped into
+this process after one S3' sample has been decoded (so BLAS/LAPACK kernels and PyMatching are loaded).
+python platform_record.py out.json"""
+import sys, os, json, hashlib, platform
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+import numpy as np, scipy, pymatching
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from post3 import S3p
+
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+P = S3p(16, 12, 12, 13, 0.10)
+rng = np.random.default_rng(1)
+E = P.sample_errors(rng, 0.10)
+P.committed_pw(E, P.syndrome(E))
+libs = set()
+for line in open("/proc/self/maps"):
+    parts = line.split()
+    if len(parts) >= 6 and parts[5].startswith("/") and (".so" in parts[5]):
+        libs.add(parts[5])
+cpu = next((l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), "?")
+import ctypes, glob
+core = {}
+for pat, fn in (("numpy.libs/*openblas*.so*", "scipy_openblas_get_corename64_"), ("scipy.libs/*openblas*.so*", "scipy_openblas_get_corename")):
+    base = os.path.dirname(np.__file__) if pat.startswith("numpy") else os.path.dirname(scipy.__file__)
+    for p in glob.glob(os.path.join(base, "..", pat)):
+        try:
+            f = getattr(ctypes.CDLL(p), fn); f.restype = ctypes.c_char_p; core[os.path.basename(p)] = f().decode()
+        except Exception as e:
+            core[os.path.basename(p)] = f"? {e}"
+from numpy._core._multiarray_umath import __cpu_dispatch__, __cpu_features__
+rec = {
+    "openblas_core": core, "numpy_dispatch_targets": [t for t in __cpu_dispatch__ if __cpu_features__.get(t)],
+    "cpu_model": cpu, "hostname": platform.node(),
+    "python": sys.version, "python_executable": os.path.realpath(sys.executable), "python_sha256": sha(os.path.realpath(sys.executable)),
+    "numpy": np.__version__, "scipy": scipy.__version__, "pymatching": pymatching.__version__,
+    "env": {k: os.environ.get(k) for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "RAYON_NUM_THREADS", "OPENBLAS_CORETYPE", "MKL_CBWR")},
+    "libs_sha256": {p: sha(p) for p in sorted(libs) if os.path.exists(p)},
+}
+json.dump(rec, open(sys.argv[1], "w"), indent=1, sort_keys=True)
+print(cpu, rec["python"].split()[0], len(rec["libs_sha256"]), "libraries")

@@ -1,0 +1,3 @@
+# Results that the paper proves in Lean without a row in Table 10: LABEL (the \label in the paper source) NAME.
+lem:monoq QECML.pMLPlanar_mono_q
+prop:monosize QECML.pMLPlanar_mono_size
